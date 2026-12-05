@@ -52,3 +52,5 @@ Deactivate the environment when you are done.
 ```bash
 deactivate
 ```
+
+https://docs.google.com/document/d/1xAb8TLPgoDlyuRcVrp_fFR6v8rVBUIl_-UbmEH1Xu1U/edit?usp=sharing 
