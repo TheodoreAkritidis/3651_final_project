@@ -1,5 +1,4 @@
-# Code for the root finding method. I chose secant method because no need for the 
-# derivative and faster convergence than the fixed point or bisection
+# Code for the root finding method. I chose secant method
 #from typing import List
 from collections.abc import Callable
 
