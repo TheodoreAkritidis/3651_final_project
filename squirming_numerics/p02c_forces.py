@@ -1,7 +1,7 @@
 import numpy as np
 
-from squirming_numerics.p00_equations import vr, vtheta, pressure
-from squirming_numerics.p02b_five_point import forward_5_point_difference
+from p00_equations import vr, vtheta, pressure
+from p02b_five_point import forward_5_point_difference
 
 
 # from part 2b
