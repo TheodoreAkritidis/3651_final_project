@@ -1,0 +1,103 @@
+%% ACS Publications starter — achemso document class.
+%%
+%% achemso is NOT included in this download: it ships with every modern TeX
+%% distribution (and with latextemplates.com's compiler), so bundling a copy
+%% would only risk pinning you to an older version than your own system
+%% already has.
+%%
+%% Class documentation: texdoc achemso   |   https://ctan.org/pkg/achemso
+%% Licence: achemso is LPPL-1.3c, (c) Joseph Wright.
+%%
+%% The `journal' option below selects the target ACS journal's abbreviation
+%% (used for citation style and some formatting defaults) — see the achemso
+%% documentation for the full list of six-letter CODEN codes. `journal=achemso`
+%% works generically for any ACS journal if you do not yet know your target.
+\documentclass[journal=jacsat,manuscript=article]{achemso}
+
+\usepackage[T1]{fontenc}
+
+%% Author list and affiliations. \altaffiliation, \email and \phone attach to
+%% the PRECEDING \author. \affiliation applies to every author since the last
+%% \affiliation, so co-authors at the same institution do not need to repeat it.
+\author{Ada Lovelace}
+\affiliation[Analytical Engines Laboratory]{Department of Chemistry, Institute of Analytical Engines, London, United Kingdom}
+\email{ada.lovelace@example.edu}
+
+\author{Second Author}
+\affiliation[Another University]{Department of Chemistry, Another University, Springfield, USA}
+
+\alsoaffiliation[Analytical Engines Laboratory]{Department of Chemistry, Institute of Analytical Engines, London, United Kingdom}
+
+\title{Your Title Here}
+
+\keywords{squirmer, low Reynolds number, Stokes flow, numerical methods}
+
+\begin{document}
+
+\begin{abstract}
+  Replace this with your project summary. State the problem, the numerical
+  methods you used, and your main findings.
+\end{abstract}
+
+\section{Introduction}
+% Introduce the squirmer model, project goals, and the main assumptions.
+
+\section{Lighthill's Squirmer Model}
+% Summarize the paper and explain its connection to this project.
+Lighthill~\cite{lighthill1952} introduced a model for swimming by a nearly
+spherical body in a low-Reynolds-number fluid.
+
+\section{Part 1: Velocity Field Coefficients}
+% Formulate the boundary conditions as a linear system for alpha = beta = 1.
+% Describe the direct and iterative methods and compare their efficiency and
+% the matrix condition numbers.
+
+\section{Part 2: Surface Stresses}
+% Explain the numerical differentiation formulas used to calculate the
+% normal and shear stresses on the squirmer surface.
+
+\subsection{Part 2(a): Finite Difference Method and Step Size}
+% Explain how you tested step sizes and selected the optimal h.
+
+\subsection{Part 2(b): Five-Point Derivative Formula}
+% Derive and test the five-point formula, state an error bound, and compare
+% its optimal step size with the method in Part 2(a).
+
+\section{Part 3: Numerical Propulsion Speed}
+% Describe the force-free double integral, quadrature method, and root finder.
+% Report the numerical value of U.
+
+\section{Part 4: Analytical Solution and Validation}
+% Present the analytical solution and use it to validate the numerical work.
+
+\section{Part 5: Flow Decay and Surface Stresses}
+
+\subsection{Part 5(a): Flow Decay}
+% Show the front and back velocity curves for the nine alpha, beta cases.
+% Report the threshold distances and compare spline estimates with the exact
+% analytical curves.
+
+\subsection{Part 5(b): Surface Stress Profiles}
+% Plot radial and tangential stresses for two or three parameter choices.
+% Compare spline estimates with the analytical curves.
+
+\section{Conclusion}
+% Summarize the results and discuss possible real-world implications.
+% Reflect on what your group found interesting or challenging and what you
+% would investigate with more time.
+
+\appendix
+\section{Supplementary Derivations, Tables, and Figures}
+% Place supporting calculations, tables, or figures here. Refer to this
+% appendix from the relevant part of the report.
+
+\section*{Author Contributions}
+% State each group member's specific assigned tasks and contributions.
+
+\begin{acknowledgement}
+% Optional funding or acknowledgements.
+\end{acknowledgement}
+
+\bibliography{references}
+
+\end{document}
