@@ -108,3 +108,4 @@ def condition_number(A, norm_ord = np.inf):
     n = len(A)
     A_inv = np.column_stack([gaussian_elimination(A, np.eye(n)[:, j]) for j in range(n)])
     return np.linalg.norm(A, norm_ord) * np.linalg.norm(A_inv, norm_ord)
+
