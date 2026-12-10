@@ -12,7 +12,7 @@ TOL : Final[float] = 1e-5
 A : Final[float] = 0 
 B : Final[float] = math.pi
 # Simpsons rule n
-N : Final[int] = 62
+N : Final[int] = 46
 
 # alpha and beta default to 1 for problem 3, and problem 5 passes in its own values
 def root_finding_equation(u : float, alpha : float = 1, beta : float = 1)->float:
@@ -38,4 +38,4 @@ if __name__ == "__main__":
     # it within 10^-5 but that result depends on the error from simpsons. 
     # Comparing to the exact value since its known from solving analytically
     if abs(propulsion_speed- 2/3) < 1e-5:
-        print("within tolerance")
+        print("Within tolerance")
