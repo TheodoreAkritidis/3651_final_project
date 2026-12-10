@@ -1,21 +1,15 @@
-\documentclass[journal=jacsat,manuscript=article]{achemso}
+\documentclass[journal=jacsat,manuscript=article,email=false]{achemso}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,booktabs,graphicx,xcolor}
 \definecolor{ink}{HTML}{194F60}
 \definecolor{rust}{HTML}{A64623}
 \author{Andrew Agrusa}
-\affiliation{[Department and institution]}
-\email{[Contact email]}
-\author{[Second author]}
-\affiliation{[Department and institution]}
-\author{[Third author]}
-\affiliation{[Department and institution]}
-\author{[Fourth author]}
-\affiliation{[Department and institution]}
-\author{[Fifth author]}
-\affiliation{[Department and institution]}
+\author{Theodore Akritidis}
+\author{Liam Easley}
+\author{Nam Nguyen}
+\author{Bowden Widmann}
+\affiliation{California Polytechnic State University, San Luis Obispo}
 \title{Force-Free Swimming of a Spherical Squirmer:\\ Speed, Surface Stresses, and Flow Decay}
-\keywords{squirmer, low Reynolds number, Stokes flow, numerical methods}
 \setkeys{acs}{articletitle=true}
 \makeatletter
 \input{size11.clo}
@@ -177,7 +171,7 @@ v_{3\theta}(1,\theta)=\tfrac1{16}(C_3+3D_3)\sin\theta[3+5\cos(2\theta)].
 \]
 Matching its prescribed components gives $C_3+D_3=0$ and $C_3+3D_3=2$.
 
-Let $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$, the equations are
+Let $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$. The equations are
 \[
 A\mathbf{x}=\mathbf{b},\quad
 A=\begin{bmatrix}1&1&0&0&0&0\\-1&1&0&0&0&0\\0&0&1&1&0&0\\0&0&0&1&0&0\\0&0&0&0&1&1\\0&0&0&0&1&3\end{bmatrix},\quad
