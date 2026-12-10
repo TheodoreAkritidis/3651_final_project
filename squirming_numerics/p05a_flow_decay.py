@@ -12,7 +12,7 @@ beta_values = [-5, 0, 5]
 theta_front = np.pi/2
 theta_back = -np.pi/2
 v_target = 0.01
-h = 2.7e-4
+h = 1.7e-4 # theoretical optimal five point step from part 2b
 
 #Points to plot curve
 # the surface of the squirmer is r = 1, so the grid starts there

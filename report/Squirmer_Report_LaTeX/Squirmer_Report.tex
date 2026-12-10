@@ -89,7 +89,7 @@ We applied this to $\partial v_r/\partial r$ at $(1,\pi/4)$ with the Part 1 benc
 For comparison, a sweep of 200 logarithmically spaced steps from $10^{-16}$ to $10^{-1}$ found its smallest error, $5.8\times10^{-12}$, at $h=8.9\times10^{-7}$, the same order as $h^*$. Figure 1 shows the expected V shape: truncation error falls along a line of slope 2 on the right, and noisy round-off error rises along a line of slope $-1$ on the left. The sweep's minimum comes from a chance cancellation of rounding errors. Its neighbors are 30 to 60 times worse, the best step moves between $6\times10^{-7}$ and $2.5\times10^{-6}$ at other angles, and the search requires the exact derivative. We therefore report $h^*\approx2.0\times10^{-6}$ as the best three-point step. It needs only bounds on $v_r$ and comes with an error estimate. That estimate is not a strict guarantee: evaluating $v_r$ involves many rounded operations, and the observed error exceeds the bound at 7 of the 200 steps, by at most 43\%.
 \begin{center}
 \includegraphics[width=.89\linewidth]{figures/steps_bound}\\[-2pt]
-\small\textbf{Figure 1.} Absolute error in $\partial v_r/\partial r$ at $(1,\pi/4)$. The dashed line is the three-point bound, the diamond marks $h^*$, and the dots mark the smallest observed error for each formula.
+\small\textbf{Figure 1.} Absolute error in $\partial v_r/\partial r$ at $(1,\pi/4)$. Dashed lines are the error bounds, diamonds mark each formula's theoretical $h^*$, and dots mark the smallest observed errors.
 \end{center}
 \subsection{Part 2(b): Five-Point Derivative Formula}
 Choose offsets $j=0,1,2,3,5$, skipping the usual fourth offset. Seek $D_5 f=h^{-1}\sum_j w_j f_j$. Taylor expansion through degree four gives the moment conditions $\sum_j w_j=0$, $\sum_j jw_j=1$, and $\sum_j j^k w_j=0$ for $k=2,3,4$. Solving these five equations gives
@@ -97,13 +97,13 @@ Choose offsets $j=0,1,2,3,5$, skipping the usual fourth offset. Seek $D_5 f=h^{-
  D_5 f=\frac{-122f_0+225f_1-150f_2+50f_3-3f_5}{60h}.
 \]
 The fifth moment is $-30$, so the leading signed error is $-h^4 f^{(5)}(x)/4$. For either partial derivative, substitute $f(x)=v(x,\theta)$ or $f(x)=v(r,x)$ into the same formula.
-\clearpage
-For an upper bound, take $M_5=\max_{[x,x+5h]}|f^{(5)}|$. Bounding the Taylor remainders separately gives $h^4 M_5\sum_j|w_j|j^5/5!=(59/16)M_5h^4$. If each stored function value has absolute error at most $\epsilon f_{\max}$, its contribution is bounded by $\epsilon f_{\max}\sum_j|w_j|/h$. The resulting bound under this sample-error model is
+
+We choose the step the same way as in Part 2(a). For an upper bound, take $M_5=\max_{[x,x+5h]}|f^{(5)}|$. Bounding the Taylor remainders separately gives $h^4 M_5\sum_j|w_j|j^5/5!=(59/16)M_5h^4$. If each stored function value has absolute error at most $\epsilon f_{\max}$, its contribution is bounded by $\epsilon f_{\max}\sum_j|w_j|/h$. The resulting bound under this sample-error model is
 \[
  |D_5 f-f'|\le \tfrac{59}{16}M_5h^4+
- \tfrac{550}{60h}\epsilon f_{\max}.
+ \tfrac{550}{60h}\epsilon f_{\max},
 \]
-This bound treats the weighted sum itself as exact. The two terms explain why numerical differentiation has a useful range of steps even for smooth functions.
+which is smallest at $h^*=(110\,\epsilon f_{\max}/(177\,M_5))^{1/5}$.
 \tabtitle{Table 1. Five-point test on $f(x)=e^x$ at $x=0$, where $f'(0)=1$.}
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
@@ -113,7 +113,11 @@ $h$&Absolute error&Bound ($M_5=f_{\max}=e^{5h}$)&Error ratio\\\midrule
 0.0250&$1.023\times10^{-7}$&$1.632\times10^{-6}$&16.8\\
 0.0125&$6.245\times10^{-9}$&$9.583\times10^{-8}$&16.4\\\bottomrule
 \end{tabular}\end{center}
-Halving $h$ reduces the error by a factor approaching $2^4=16$. On the velocity test, the five-point minimum was $3.88\times10^{-13}$ at $h=2.73644\times10^{-4}$ (Figure 1). The rounded production step $2.7\times10^{-4}$ gave an error of $7.97\times10^{-13}$, using a step about 300 times larger than the best tested three-point step.
+Halving $h$ reduces the error by a factor approaching $2^4=16$, confirming fourth-order accuracy, and every error stays below the bound.
+
+We applied the bound to $\partial v_r/\partial r$ at the same point and coefficients as Part 2(a). There $f_{\max}=\sqrt2/3$ and $M_5\approx460.6$, giving $h^*\approx1.7\times10^{-4}$ and a bound of $7.1\times10^{-12}$. The actual error at $h^*$ is $3.2\times10^{-12}$.
+
+For comparison, the same sweep as in Part 2(a) found its smallest five-point error, $3.9\times10^{-13}$, at $h=2.7\times10^{-4}$, the same order as $h^*$ (Figure 1). Its neighbors are only about twice as large, so this minimum is less of an outlier than the three-point one, but it still does not carry over: at other angles the best step ranges from $1\times10^{-5}$ to $2.7\times10^{-4}$, while $h^*$ stays between $0.9\times10^{-4}$ and $1.7\times10^{-4}$. We therefore report $h^*\approx1.7\times10^{-4}$ as the best five-point step and use it in all later stress evaluations. Compared with the three-point $h^*$, it allows a step about 85 times larger with a bound about 44 times smaller. As in Part 2(a), the observed error exceeds the bound only at a few round-off-dominated steps (7 of 200, by at most 35\%).
 
 \section{Part 3: Numerical Propulsion Speed}
 For each trial $U$, the six coefficients must and the surface stresses must be solved. The force per unit area in the swimming direction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
@@ -251,7 +255,7 @@ $-1$&5&0.66663270&7.12024&7.12024&7.11991&0.79972\\
 The exact-field column solves the same scalar equation with $U=2/3$. The small numerical variation in $U$ across $\beta$ reflects the finite polar grid; for $\beta=5$ the speed error is about $3.40\times10^{-5}$. At $(0,5)$ the first downward crossing occurs at $r=1.37993$, followed by an upward crossing at $1.42009$. Opposing $r^{-3}$ and $r^{-5}$ contributions nearly cancel there. Only the third crossing at $4.41881$ describes the outer decay distance. At $(0,0)$ a separate check is immediate: $q=1/(3r^3)$ gives $r_*=(100/3)^{1/3}=3.21830$.
 
 \subhead{Interpolation between sampled radii}
-Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. Five-point endpoint slopes with $h=2.7\times10^{-4}$ clamp both ends. The appendix gives the tridiagonal equations. Evaluating each cubic inside its interval produces the curves on the next page. All errors in Table 3 compare a numerical spline against the exact-speed analytical field.
+Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. Five-point endpoint slopes with $h=1.7\times10^{-4}$ clamp both ends. The appendix gives the tridiagonal equations. Evaluating each cubic inside its interval produces the curves on the next page. All errors in Table 3 compare a numerical spline against the exact-speed analytical field.
 \clearpage
 \subhead{Front and back velocity magnitudes for all nine slip combinations}
 \noindent Figures 2--10 use radius $r$ horizontally and dimensionless speed $q$ vertically. The solid blue curve is the analytical front profile; white dashes trace the coincident back profile. Orange dashes show the clamped spline between the six black knots. A diamond marks the computed outer threshold on the dotted $q=0.01$ line. Vertical scales vary to resolve each profile.
@@ -269,7 +273,7 @@ Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. 
 The negative spline values in several panels expose an interpolation error: a cubic that matches endpoint slopes and knot values can still undershoot zero. The threshold solver evaluates the velocity field directly, so those undershoots do not enter the reported distances. For $(1,5)$, the interval spacing is about $1.22$ radii with six knots, too coarse for the sharp decrease just outside the body. Increasing the knot count to 11, 21, and 41 reduces the largest midpoint error from $0.800$ to $0.162$, $0.0192$, and $0.00324$, respectively. For a fixed sample budget, placing additional knots near the surface would target the region of steepest change.
 \clearpage
 \subsection{Part 5(b): Surface Stress Profiles}
-For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the validated $U=2/3$ to isolate stress and interpolation errors. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. The inner velocity differences use $h=2.7\times10^{-4}$; the outer five-point differences that estimate spline endpoint slopes use $h=10^{-3}$ in angle. Figure 11 compares the resulting clamped cubics with independently differentiated velocity formulas at 200 angles.
+For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the validated $U=2/3$ to isolate stress and interpolation errors. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. The inner velocity differences use $h=1.7\times10^{-4}$; the outer five-point differences that estimate spline endpoint slopes use $h=10^{-3}$ in angle. Figure 11 compares the resulting clamped cubics with independently differentiated velocity formulas at 200 angles.
 \begin{center}
 \includegraphics[width=.86\linewidth]{figures/stress}\\
 \small\textbf{Figure 11.} Normal (top) and shear (bottom) traction at $r=1$. Solid blue is analytical, dashed orange is the spline, and black dots are numerical stress samples. Each panel has its own vertical scale.
