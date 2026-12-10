@@ -1,0 +1,191 @@
+\documentclass[journal=jacsat,manuscript=article]{achemso}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+
+\author{Ada Lovelace}
+\affiliation[Analytical Engines Laboratory]{Department of Chemistry, Institute of Analytical Engines, London, United Kingdom}
+
+\author{Second Author}
+\affiliation[Another University]{Department of Chemistry, Another University, Springfield, USA}
+
+\alsoaffiliation[Analytical Engines Laboratory]{Department of Chemistry, Institute of Analytical Engines, London, United Kingdom}
+
+\title{Your Title Here}
+
+\keywords{squirmer, low Reynolds number, Stokes flow, numerical methods}
+
+\begin{document}
+
+\begin{abstract}
+  Replace this with your project summary. State the problem, the numerical
+  methods you used, and your main findings.
+\end{abstract}
+
+\section{Introduction}
+% Introduce the squirmer model, project goals, and the main assumptions.
+
+\section{Lighthill's Squirmer Model}
+% Summarize the paper and explain its connection to this project.
+Lighthill~\cite{lighthill1952} introduced a model for swimming by a nearly
+spherical body in a low-Reynolds-number fluid.
+
+\section{Part 1: Velocity Field Coefficients}
+% Formulate the boundary conditions as a linear system for alpha = beta = 1.
+% Describe the direct and iterative methods and compare their efficiency and
+% the matrix condition numbers.
+
+\section{Part 2: Surface Stresses}
+% Explain the numerical differentiation formulas used to calculate the
+% normal and shear stresses on the squirmer surface.
+
+\subsection{Part 2(a): Finite Difference Method and Step Size}
+% Explain how you tested step sizes and selected the optimal h.
+
+\subsection{Part 2(b): Five-Point Derivative Formula}
+% Derive and test the five-point formula, state an error bound, and compare
+% its optimal step size with the method in Part 2(a).
+
+\section{Part 3: Numerical Propulsion Speed}
+% Describe the force-free double integral, quadrature method, and root finder.
+% Report the numerical value of U.
+
+\section{Part 4: Analytical Solution and Validation}
+
+Set $\alpha=\beta=1$. The derivation follows the handwritten work and uses Mathematica to verify the force integral. The analytic results serve as reference values for the numerical implementation.
+
+\section{Derive the boundary system from $\vec v_1,\vec v_2,\vec v_3$}
+The total velocity is $\vec v=\vec v_1+\vec v_2+\vec v_3$. For each mode, evaluate its radial and tangential components at $r=1$ and match them to the prescribed boundary velocity.
+
+For mode 1,
+\[
+v_{1r}(1,\theta)=(C_1+D_1)\cos\theta,\qquad v_{1\theta}(1,\theta)=\frac{-C_1+D_1}{2}\sin\theta.
+\]
+Matching $U\cos\theta$ and $(1-U)\sin\theta$ gives
+\[
+C_1+D_1=U,\qquad -C_1+D_1=2(1-U).
+\]
+
+For mode 2 with $\alpha=1$,
+\[
+v_{2r}(1,\theta)=\frac14(C_2+D_2)[1+3\cos(2\theta)],\quad v_{2\theta}(1,\theta)=\frac12D_2\sin(2\theta).
+\]
+The prescribed components are zero radially and $\frac12\sin(2\theta)$ tangentially, so $C_2+D_2=0$ and $D_2=1$.
+
+For mode 3 with $\beta=1$,
+\[
+v_{3r}(1,\theta)=\frac14(C_3+D_3)\cos\theta[-1+5\cos(2\theta)],
+\]
+\[
+v_{3\theta}(1,\theta)=\frac1{16}(C_3+3D_3)\sin\theta[3+5\cos(2\theta)].
+\]
+Matching its prescribed components gives $C_3+D_3=0$ and $C_3+3D_3=2$.
+
+In unknown order $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$, the equations are
+\[
+A\mathbf{x}=\mathbf{b},\quad
+A=\begin{bmatrix}1&1&0&0&0&0\\-1&1&0&0&0&0\\0&0&1&1&0&0\\0&0&0&1&0&0\\0&0&0&0&1&1\\0&0&0&0&1&3\end{bmatrix},\quad
+\mathbf{b}=\begin{bmatrix}U\\2-2U\\0\\1\\0\\2\end{bmatrix}.
+\]
+Solving gives
+\[
+\mathbf{x}=\begin{bmatrix}\frac{3U}{2}-1\\1-\frac U2\\-1\\1\\-1\\1\end{bmatrix}.
+\]
+
+\section{Combined velocity and pressure}
+Substitute these coefficients into the full velocity and pressure formulas:
+\[
+\begin{aligned}
+v_r(r,\theta)={}&\left(\frac{\frac32U-1}{r}+\frac{1-\frac12U}{r^3}\right)\cos\theta+\frac14\left(-\frac1{r^2}+\frac1{r^4}\right)[1+3\cos(2\theta)]\\
+&+\frac14\left(-\frac1{r^3}+\frac1{r^5}\right)\cos\theta[-1+5\cos(2\theta)],\\
+v_\theta(r,\theta)={}&\left(-\frac{\frac32U-1}{2r}+\frac{1-\frac12U}{2r^3}\right)\sin\theta+\frac{\sin(2\theta)}{2r^4}\\
+&+\frac1{16}\left(-\frac1{r^3}+\frac3{r^5}\right)\sin\theta[3+5\cos(2\theta)],\\
+p(r,\theta)={}&\frac{(\frac32U-1)\cos\theta}{r^2}-\frac{1+3\cos(2\theta)}{2r^3}-\frac{5[3\cos\theta+5\cos(3\theta)]}{16r^4}.
+\end{aligned}
+\]
+
+\section{Stresses while $r$ is variable}
+Treat $U$ as constant and differentiate before substituting any value for $r$:
+\[
+\sigma_{rr}(r,\theta)=-p(r,\theta)+2\frac{\partial v_r}{\partial r}(r,\theta),
+\]
+\[
+\sigma_{\theta r}(r,\theta)=\frac{\partial v_\theta}{\partial r}(r,\theta)-\frac{v_\theta(r,\theta)}r+\frac1r\frac{\partial v_r}{\partial\theta}(r,\theta).
+\]
+
+\section{Vertical force density and force-free integral}
+Form
+\[
+\Sigma_z(r,\theta)=\sigma_{rr}(r,\theta)\cos\theta-\sigma_{\theta r}(r,\theta)\sin\theta.
+\]
+Then set $r=1$ in the force integral:
+\[
+F_z=2\pi\int_0^\pi \Sigma_z(1,\theta)\sin\theta\,d\theta=2\pi(2-3U).
+\]
+The force-free condition gives $U=\frac23$, and therefore
+\[
+\boxed{(C_1,D_1,C_2,D_2,C_3,D_3)=\left(0,\frac23,-1,1,-1,1\right).}
+\]
+
+\appendix
+\section{Mathematica verification}
+The following definitions follow the same order. Mathematica differentiates with $r$ symbolic. The replacement $r\to1$ is applied after the integration.
+\begin{verbatim}
+ClearAll[p, vr, vt, sigmarr, sigmatr, sumz, t, r, u]
+
+p[t_, r_] := Cos[t]*((3/2)*u - 1)/r^2
+  - (1/2)*(1 + 3*Cos[2*t])/r^3
+  - (5/16)*(3*Cos[t] + 5*Cos[3*t])/r^4
+
+vr[t_, r_] := (((3/2)*u - 1)/r + (1 - u/2)/r^3)*Cos[t]
+  + (1/4)*(-1/r^2 + 1/r^4)*(1 + 3*Cos[2*t])
+  + (1/4)*(-1/r^3 + 1/r^5)*Cos[t]*(-1 + 5*Cos[2*t])
+
+vt[t_, r_] := (-(1/2)*((3/2)*u - 1)/r + (1/2)*(1 - u/2)/r^3)*Sin[t]
+  + (1/2)*(1/r^4)*Sin[2*t]
+  + (1/16)*(-1/r^3 + 3/r^5)*Sin[t]*(3 + 5*Cos[2*t])
+
+sigmarr[t_, r_] := -p[t, r] + 2*D[vr[t, r], r]
+sigmatr[t_, r_] := D[vt[t, r], r] - vt[t, r]/r + D[vr[t, r], t]/r
+sumz[t_, r_] := sigmarr[t, r]*Cos[t] - sigmatr[t, r]*Sin[t]
+
+force = FullSimplify[
+  2*Pi*Integrate[Sin[t]*sumz[t, r], {t, 0, Pi}] /. r -> 1
+]
+Solve[force == 0, u]
+\end{verbatim}
+The force expression is $2\pi(2-3u)$, and Mathematica returns $u=2/3$.
+\end{document}
+
+
+\section{Part 5: Flow Decay and Surface Stresses}
+
+\subsection{Part 5(a): Flow Decay}
+% Show the front and back velocity curves for the nine alpha, beta cases.
+% Report the threshold distances and compare spline estimates with the exact
+% analytical curves.
+
+\subsection{Part 5(b): Surface Stress Profiles}
+% Plot radial and tangential stresses for two or three parameter choices.
+% Compare spline estimates with the analytical curves.
+
+\section{Conclusion}
+% Summarize the results and discuss possible real-world implications.
+% Reflect on what your group found interesting or challenging and what you
+% would investigate with more time.
+
+\appendix
+\section{Supplementary Derivations, Tables, and Figures}
+% Place supporting calculations, tables, or figures here. Refer to this
+% appendix from the relevant part of the report.
+
+\section*{Author Contributions}
+% State each group member's specific assigned tasks and contributions.
+
+\begin{acknowledgement}
+% Optional funding or acknowledgements.
+\end{acknowledgement}
+
+\bibliography{references}
+
+\end{document}
