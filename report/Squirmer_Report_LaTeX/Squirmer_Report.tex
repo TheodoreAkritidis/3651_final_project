@@ -116,13 +116,13 @@ $h$&Absolute error&Bound ($M_5=f_{\max}=e^{5h}$)&Error ratio\\\midrule
 Halving $h$ reduces the error by a factor approaching $2^4=16$. On the velocity test, the five-point minimum was $3.88\times10^{-13}$ at $h=2.73644\times10^{-4}$ (Figure 1). The rounded production step $2.7\times10^{-4}$ gave an error of $7.97\times10^{-13}$, using a step about 300 times larger than the best tested three-point step.
 
 \section{Part 3: Numerical Propulsion Speed}
-For each trial $U$, solve for the six coefficients and evaluate the surface stresses. The axial traction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
+For each trial $U$, the six coefficients must and the surface stresses must be solved. The force per unit area in the swimming direction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
 \[
  F_z(U)=\int_0^{2\pi}\!\int_0^\pi \Sigma_z(1,\theta;U)\sin\theta\,d\theta\,d\phi
        =2\pi\int_0^\pi f(\theta)\,d\theta=0,\qquad
  f(\theta)=\Sigma_z(1,\theta;U)\sin\theta .
 \]
-At fixed $\theta$ the traction is the same all the way around the sphere, so the $\phi$ integral contributes exactly $2\pi$. The code applies the one-dimensional composite Simpson rule to the remaining $\theta$ integral. For even $N$, set $h=(b-a)/N$, $\theta_j=a+jh$, and $f_j=f(\theta_j)$. Then
+At fixed $\theta$ the force per unit area is the same all the way around the sphere, so the $\phi$ integral contributes exactly $2\pi$. The code applies the one-dimensional composite Simpson rule to the remaining $\theta$ integral. For even $N$, set $h=(b-a)/N$, $\theta_j=a+jh$, and $f_j=f(\theta_j)$. Then
 \[
  S_N=\frac h3\left[
  \underbrace{f_0+f_N}_{\text{endpoints}}
@@ -131,7 +131,7 @@ At fixed $\theta$ the traction is the same all the way around the sphere, so the
 \]
 These three terms correspond to the endpoint sum \texttt{x0}, the even-index sum \texttt{x2}, and the odd-index sum \texttt{x1}, respectively, with weights $1,2,4$. Here $a=0$, $b=\pi$, and $N=46$. The force function passed to the root finder returns $F_N(U)=2\pi S_N$.
 
-Starting with $U_0=0$, $U_1=1$, the secant update is
+Starting with initial guesses $U_0=0$, $U_1=1$, the secant update is
 \[
  U_{k+1}=U_k-F(U_k)\frac{U_k-U_{k-1}}{F(U_k)-F(U_{k-1})}.
 \]
@@ -279,7 +279,8 @@ For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\
 \section{Conclusion}
 The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
 
-\emph{[Group reflection: add what your group found most interesting or challenging, how you handled it, and what you would explore next.]}
+\emph{[Group reflection: add what your group found most interesting or challenging, how you handled it, and what you would explore next.] We found the final project to be interesting. The end goal of trying to guide vaccines or mediciations to the desired organs or tissues is intriguing and no small feat. That being said the math behind the scenes seemed a bit drab. Inside the project, we found the methods for determining the optimal h and evaulation of the stress forces and net force to be the most challenging. We feel as though it would have been nice to better understand the theory behind stress forces to visualize the scenario better. We, for the most part, are math majors, not mechanical engineers and do not have a solid understanding of mechanics. 
+If we had more time we could approached the problem from a more theoretical perspective and attempted to solve majority of the error bounds or optimizing problems theoretically, then compare them to the numerical solution. }
 \clearpage
 \appendix
 \section{Supplementary Derivations, Tables, and Figures}
