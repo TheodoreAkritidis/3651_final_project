@@ -37,12 +37,17 @@ u_{\rm sq}(\theta)=\sin\theta+\tfrac{\alpha}{2}\sin 2\theta+
 \]
 Translation adds $U\cos\theta$ to the radial surface velocity and $-U\sin\theta$ to the tangential one. The fluid is incompressible, the domain is unbounded, and the laboratory-frame velocity tends to zero far away. There is no azimuthal flow or variation. The governing equations are $\nabla\cdot\vec v=0$ and $-\nabla p+\nabla^2\vec v=0$. The project supplies modal solutions to these equations. Our unknowns are their amplitudes and the speed that makes the integrated surface traction vanish.
 \section{Lighthill's Squirmer Model}
-Lighthill~\cite{lighthill1952} introduced a model for swimming by a nearly
-spherical body in a low-Reynolds-number fluid. He expanded radial and tangential surface velocities in angular modes and constructed exterior flows that follow the instantaneous boundary motion. For a force-free sphere the first mode determines translation. Other modes can move fluid and dissipate energy even when their contribution to the net axial force is zero.
-\clearpage
-Lighthill also considered small, periodic deformations of a material surface. In those examples, first-order oscillations average away over a cycle. The leading mean swimming speed is at most quadratic in the deformation amplitude. The phase relation between two movements matters. In his second example, tangential movement occurs on a prolate body during one part of the cycle and on an oblate body during another. The two strokes return the surface to its original configuration while producing net translation. At maximum surface strain $1/3$, Lighthill reported an efficiency of about $4.9\%$ for this example: towing a rigid sphere at the same mean speed requires about one twentieth of the mean swimming power.~\cite{lighthill1952}
+Lighthill~\cite{lighthill1952} asked whether a spherical body can swim through a liquid, with no external force, by small changes of its own shape when all Reynolds numbers are so small that inertia is negligible. The flow then obeys the Stokes equations, which contain no time derivative, so the fluid responds instantly to the current boundary motion. Restricting to axisymmetric motion, he listed the solutions with finite total energy: radial velocities proportional to Legendre polynomials $P_n(\cos\theta)$ and tangential velocities proportional to $V_n(\theta)=\frac{2}{n(n+1)}\sin\theta\,P_n'(\cos\theta)$, each decaying as a power of $r$. The surface velocity on $r=a$ is expanded as $\sum A_nP_n$ radially and $\sum B_nV_n$ tangentially.
 
-The third example in the paper keeps the shape spherical and moves material tangentially. It is the closest analogue here. Our prescribed, steady slip represents the collective action of cilia on a fixed sphere. Its unit first-mode amplitude defines the velocity scale, so the $2/3$ found below is a steady dimensionless speed. Lighthill's small-amplitude scaling refers to a cycle average for a specified material stroke.
+His central observation is that these boundary values fix the swimming speed,
+\[
+U=\tfrac13\,(2B_1-A_1).
+\]
+The one solution that could otherwise absorb the first mode is the Stokeslet, which carries infinite energy and appears only when an external force drags the body. A self-propelled body must exclude it, and this is the same statement as our force-free condition. For a purely tangential surface motion ($A_1=0$) the body moves at two thirds of the maximum tangential surface speed.
+
+For oscillating deformations the first-order displacement stays bounded, so net progress over a cycle is at most quadratic in the deformation amplitude. Lighthill computed this second-order speed and found that it comes only from products of neighbouring modes ($m=n\pm1$) performed out of phase, best at a $90^\circ$ phase lag. He measured efficiency by $\eta=6\pi\mu a\bar U^2/\bar P$, the power needed to tow a rigid sphere at the mean speed divided by the mean power the body spends. The best two-mode pair gave $\eta/\epsilon^2=0.44$, where $\epsilon$ is the maximum surface strain, and adding modes raised this only to about $0.52$. He illustrated three strokes at $\epsilon=1/3$. The first changes volume and has efficiency $2.3\%$. The second, the most efficient at $4.9\%$, moves the surface one way while the body is prolate and the other way while it is oblate. Even so, it needs about twenty times the towing power. The third keeps the shape spherical and only moves surface material tangentially. It also reaches $2.3\%$, and Lighthill judged it the stroke closest to what a small organism could perform. He noted that the theory needs $\rho a^2/(\mu T)$, a Reynolds number for a stroke period $T$, to stay below about one.
+
+Our problem is a steady version of that third example. Here $V_1=\sin\theta$, $V_2=\tfrac12\sin2\theta$ and $V_3=\tfrac14\sin\theta(5\cos^2\theta-1)=\tfrac18\sin\theta(3+5\cos2\theta)$, so the prescribed slip is exactly $V_1+\alpha V_2+\beta V_3$, with $B_1=1$, $B_2=\alpha$, $B_3=\beta$ and every $A_n=0$. Lighthill's formula then predicts $U=2/3$ for every $\alpha$ and $\beta$, and Parts 3 to 5 recover this numerically. The prescribed slip models the collective action of cilia on a fixed sphere, so $U$ is a steady speed rather than a cycle average.
 
 \section{Part 1: Velocity Field Coefficients}
 The three prescribed surface velocities are
@@ -59,12 +64,12 @@ Matching independent angular modes at $r=1$ yields three pairs of equations. Wit
 \]
 Only the right-hand side $(U,\,2-2U,\,0,\,\alpha,\,0,\,2\beta)^T$ changes as the speed or slip changes. Part 4 derives all six rows. For a trial $U$, Gaussian elimination selects the largest available pivot in magnitude, swaps rows in both $A$ and $\mathbf b$, and subtracts a multiple of the pivot row to zero each lower entry. Back substitution solves the resulting upper triangular system.
 
-The iterative comparison starts from $\mathbf x^{(0)}=\mathbf0$. In each row $i$, Gauss--Seidel forms $g_i=(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)})/a_{ii}$. The implemented relaxation update is $x_i^{(k+1)}=(1-\omega)x_i^{(k)}+\omega g_i$ with $\omega=0.8$. Unrelaxed updates on the first block propagate the old $D_1$ error with a factor of $-1$ per sweep. Under-relaxation damps the oscillation.
+The iterative comparison starts from $\mathbf x^{(0)}=\mathbf0$. In each row $i$, Gauss--Seidel forms $g_i=(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)})/a_{ii}$. The implemented relaxation update is $x_i^{(k+1)}=(1-\omega)x_i^{(k)}+\omega g_i$ with $\omega=0.8$. Plain Gauss--Seidel ($\omega=1$) fails on the first block: it sets $C_1=U-D_1$ and then $D_1=2-2U+C_1=(2-U)-D_1^{\rm old}$, so the error in $D_1$ changes sign but keeps its size every sweep. In our run it had not converged after 1000 sweeps. For $0<\omega<1$ the eigenvalues of this block's iteration matrix satisfy $\lambda^2-(2-2\omega-\omega^2)\lambda+(1-\omega)^2=0$. For $\omega=0.8$ they are complex with $|\lambda|=1-\omega=0.2$, so under-relaxation damps the oscillation.
 
-For a fixed benchmark at $U=2/3$, $\alpha=\beta=1$, elimination returned $(0,2/3,-1,1,-1,1)$ to roundoff. Relaxation stopped after 20 sweeps when $\|\mathbf x^{(k+1)}-\mathbf x^{(k)}\|_\infty<10^{-5}$, with $\|A\mathbf x-\mathbf b\|_\infty=4.94\times10^{-6}$. Median times across seven batches of 200 solves were about $47\,\mu$s for elimination and $315\,\mu$s for relaxation on this run. The direct solver was used in the force calculation.
+For a benchmark at $U=2/3$ and $\alpha=\beta=1$, elimination returned $(0,2/3,-1,1,-1,1)$ to roundoff. This uses the exact speed from Part 4 only to set up a test system, since $U$ is not computed until Part 3. Relaxation stopped after 20 sweeps when $\|\mathbf x^{(k+1)}-\mathbf x^{(k)}\|_\infty<10^{-5}$, with $\|A\mathbf x-\mathbf b\|_\infty=4.94\times10^{-6}$. Median times over seven batches of 200 solves were about $67\,\mu$s for elimination and $442\,\mu$s for relaxation, so the direct method was about 6.6 times faster and exact to roundoff rather than to the stopping tolerance. It is the more efficient method here, and we used it in all later calculations.
 
-Solving $A\mathbf y_j=\mathbf e_j$ gives the columns of $A^{-1}$. From $\kappa_p(A)=\|A\|_p\|A^{-1}\|_p$ we obtained $\kappa_1=\kappa_\infty=8$ and $\kappa_2=5.8284$. With $A$ fixed these bound the relative amplification of a perturbation in $\mathbf b$ in the corresponding norm. Conditioning and convergence answer different questions here. Small perturbations in the data give bounded changes in the solution, even though the unrelaxed iteration on the first block oscillates.
-\clearpage
+Solving $A\mathbf y_j=\mathbf e_j$ by elimination gives the columns of $A^{-1}$. From $\kappa_p(A)=\|A\|_p\|A^{-1}\|_p$ we obtained $\kappa_1=\kappa_\infty=8$ and $\kappa_2=5.8284$. These are small, so the problem is well conditioned: a relative error in $\mathbf b$ grows by at most a factor of 8 in the solution, and roundoff is no concern for either method. The condition number does not predict whether an iteration converges, though. That depends on the spectral radius of the iteration matrix, which equals 1 for plain Gauss--Seidel on the first block even though that block has $\kappa_2(A_1)=1$.
+
 \section{Part 2: Surface Stresses}
 With viscosity scaled to one, the stresses are
 \[
@@ -76,19 +81,19 @@ where the pressure is given in closed form,
 p(r,\theta)=\frac{C_1}{r^2}\cos\theta+\frac{C_2}{2r^3}[1+3\cos(2\theta)]
 +\frac{5C_3}{16r^4}[3\cos\theta+5\cos(3\theta)].
 \]
-Only $\partial v_r/\partial r$, $\partial v_\theta/\partial r$ and $\partial v_r/\partial\theta$ need numerical approximation. The fluid occupies $r\ge1$, so radial derivatives at the surface use forward differences, sampling just outside the swimmer with the other coordinate held fixed. Angular derivatives use the same stencils; past $\theta=\pi$ the velocity formulas continue smoothly. The stress routines take the six coefficients as input, so Parts 3 and 5 reuse them for any $U$, $\alpha$ and $\beta$.
+Only $\partial v_r/\partial r$, $\partial v_\theta/\partial r$ and $\partial v_r/\partial\theta$ need numerical approximation. The fluid occupies $r\ge1$, so radial derivatives at the surface use forward differences, sampling just outside the swimmer with the other coordinate held fixed. Angular derivatives use the same stencils. Past $\theta=\pi$ the velocity formulas continue smoothly, so a forward step in $\theta$ is valid there too. The stress routines take the six coefficients as input, so Parts 3 and 5 reuse them for any $U$, $\alpha$ and $\beta$.
 \subsection{Part 2(a): Finite Difference Method and Step Size}
-We use the forward three-point formula $D_3 f=(-3f_0+4f_1-f_2)/(2h)$, with $f_j=f(x+jh)$, the simplest second-order forward stencil. Its step $h$ balances two errors. Taylor expansion bounds the truncation error by $M_3h^2$, where $M_3$ bounds $|f'''|$, while rounding each sample by at most $\epsilon=2.2\times10^{-16}$ adds at most $4\epsilon M_0/h$, where $M_0$ bounds $|f|$. The total bound
+We use the forward three-point formula $D_3 f=(-3f_0+4f_1-f_2)/(2h)$, with $f_j=f(x+jh)$, the simplest second-order forward stencil. Its step $h$ balances two errors. Taylor expansion with Lagrange remainders leaves $\frac{h^2}{12}[4f'''(\xi_1)-8f'''(\xi_2)]$, which the triangle inequality bounds by $M_3h^2$, where $M_3$ bounds $|f'''|$. Rounding each sample by at most $\epsilon M_0$, with $\epsilon=2.2\times10^{-16}$ and $M_0$ a bound on $|f|$, adds at most $(3+4+1)\epsilon M_0/(2h)=4\epsilon M_0/h$. The total bound
 \[
 |D_3 f-f'|\le M_3h^2+\frac{4\epsilon M_0}{h}
 \]
-is smallest at $h^*=(2\epsilon M_0/M_3)^{1/3}$.
+has derivative $2M_3h-4\epsilon M_0/h^2$ in $h$, which vanishes at $h^*=(2\epsilon M_0/M_3)^{1/3}$.
 
-We applied this to $\partial v_r/\partial r$ at $(1,\pi/4)$ with the Part 1 benchmark coefficients. We chose this point because $v_r$ is far from zero there; at $\theta=\pi/2$, $v_r=0$ and the bound degenerates. There $M_0=\sqrt2/3$ and $M_3\approx25.8$, giving $h^*\approx2.0\times10^{-6}$ and a bound of $3.1\times10^{-10}$. Against the exact derivative $-1.56066$, the actual error at $h^*$ is $7.1\times10^{-11}$.
+We applied this to $\partial v_r/\partial r$ at $(1,\pi/4)$ with the Part 1 benchmark coefficients. We chose this point because $v_r$ is far from zero there. At $\theta=\pi/2$, $v_r=0$ and the bound degenerates. Differentiating each power of $r$ three times gives $M_0=\sqrt2/3$ and $M_3\approx25.8$, so $h^*\approx2.0\times10^{-6}$ with a bound of $3.1\times10^{-10}$. Against the exact derivative $-1.56066$, the actual error at $h^*$ is $7.1\times10^{-11}$.
 
-For comparison, a sweep of 200 logarithmically spaced steps from $10^{-16}$ to $10^{-1}$ found its smallest error, $5.8\times10^{-12}$, at $h=8.9\times10^{-7}$, the same order as $h^*$. Figure 1 shows the expected V shape: truncation error falls along a line of slope 2 on the right, and noisy round-off error rises along a line of slope $-1$ on the left. The sweep's minimum comes from a chance cancellation of rounding errors. Its neighbors are 30 to 60 times worse, the best step moves between $6\times10^{-7}$ and $2.5\times10^{-6}$ at other angles, and the search requires the exact derivative. We therefore report $h^*\approx2.0\times10^{-6}$ as the best three-point step. It needs only bounds on $v_r$ and comes with an error estimate. That estimate is not a strict guarantee: evaluating $v_r$ involves many rounded operations, and the observed error exceeds the bound at 7 of the 200 steps, by at most 43\%.
+For comparison, a sweep of 200 logarithmically spaced steps from $10^{-16}$ to $10^{-1}$ found its smallest error, $5.8\times10^{-12}$, at $h=8.9\times10^{-7}$, the same order as $h^*$. Figure 1 shows the expected V shape: truncation error falls along a line of slope 2 on the right, and noisy round-off error rises along a line of slope $-1$ on the left. The sweep's minimum comes from a chance cancellation of rounding errors. Its neighbours are 31 and 58 times worse. At ten other angles the best swept step moves between $1.6\times10^{-7}$ and $2.5\times10^{-6}$, while $h^*$ stays between $1.0\times10^{-6}$ and $2.9\times10^{-6}$. The search also requires the exact derivative. We therefore report $h^*\approx2.0\times10^{-6}$ as the best three-point step. It needs only bounds on $v_r$ and comes with an error estimate. That estimate is not a strict guarantee, because evaluating $v_r$ involves many rounded operations that the sample-error model ignores. The observed error exceeds the bound at 7 of the 200 steps, all in the round-off region, by at most 43\%.
 \begin{center}
-\includegraphics[width=.89\linewidth]{figures/steps_bound}\\[-2pt]
+\includegraphics[width=.89\linewidth]{figures/steps_bound.png}\\[-2pt]
 \small\textbf{Figure 1.} Absolute error in $\partial v_r/\partial r$ at $(1,\pi/4)$. Dashed lines are the error bounds, diamonds mark each formula's theoretical $h^*$, and dots mark the smallest observed errors.
 \end{center}
 \subsection{Part 2(b): Five-Point Derivative Formula}
@@ -96,14 +101,14 @@ Choose offsets $j=0,1,2,3,5$, skipping the usual fourth offset. Seek $D_5 f=h^{-
 \[
  D_5 f=\frac{-122f_0+225f_1-150f_2+50f_3-3f_5}{60h}.
 \]
-The fifth moment is $-30$, so the leading signed error is $-h^4 f^{(5)}(x)/4$. For either partial derivative, substitute $f(x)=v(x,\theta)$ or $f(x)=v(r,x)$ into the same formula.
+The fifth moment is $\sum_j j^5w_j=-30$, so the leading signed error is $-30h^4f^{(5)}(x)/5!=-h^4 f^{(5)}(x)/4$. For either partial derivative, substitute $f(x)=v(x,\theta)$ or $f(x)=v(r,x)$ into the same formula.
 
-We choose the step the same way as in Part 2(a). For an upper bound, take $M_5=\max_{[x,x+5h]}|f^{(5)}|$. Bounding the Taylor remainders separately gives $h^4 M_5\sum_j|w_j|j^5/5!=(59/16)M_5h^4$. If each stored function value has absolute error at most $\epsilon f_{\max}$, its contribution is bounded by $\epsilon f_{\max}\sum_j|w_j|/h$. The resulting bound under this sample-error model is
+We choose the step the same way as in Part 2(a). For an upper bound, take $M_5=\max_{[x,x+5h]}|f^{(5)}|$. Bounding each Taylor remainder separately by the triangle inequality gives $h^4 M_5\sum_j|w_j|j^5/5!=(59/16)M_5h^4$. If each stored function value has absolute error at most $\epsilon f_{\max}$, its contribution is bounded by $\epsilon f_{\max}\sum_j|w_j|/h=\frac{550}{60h}\epsilon f_{\max}$. The resulting bound under this sample-error model is
 \[
  |D_5 f-f'|\le \tfrac{59}{16}M_5h^4+
- \tfrac{550}{60h}\epsilon f_{\max},
+ \tfrac{550}{60h}\epsilon f_{\max}.
 \]
-which is smallest at $h^*=(110\,\epsilon f_{\max}/(177\,M_5))^{1/5}$.
+Setting its derivative $\frac{59}{4}M_5h^3-\frac{550}{60h^2}\epsilon f_{\max}$ to zero gives $h^*=(110\,\epsilon f_{\max}/(177\,M_5))^{1/5}$.
 \tabtitle{Table 1. Five-point test on $f(x)=e^x$ at $x=0$, where $f'(0)=1$.}
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
@@ -113,36 +118,35 @@ $h$&Absolute error&Bound ($M_5=f_{\max}=e^{5h}$)&Error ratio\\\midrule
 0.0250&$1.023\times10^{-7}$&$1.632\times10^{-6}$&16.8\\
 0.0125&$6.245\times10^{-9}$&$9.583\times10^{-8}$&16.4\\\bottomrule
 \end{tabular}\end{center}
-Halving $h$ reduces the error by a factor approaching $2^4=16$, confirming fourth-order accuracy, and every error stays below the bound.
+On $[0,5h]$ both $e^x$ and its fifth derivative are at most $e^{5h}$, which gives the bound column. Halving $h$ reduces the error by a factor approaching $2^4=16$, confirming fourth-order accuracy, and every error stays below the bound.
 
 We applied the bound to $\partial v_r/\partial r$ at the same point and coefficients as Part 2(a). There $f_{\max}=\sqrt2/3$ and $M_5\approx460.6$, giving $h^*\approx1.7\times10^{-4}$ and a bound of $7.1\times10^{-12}$. The actual error at $h^*$ is $3.2\times10^{-12}$.
 
-For comparison, the same sweep as in Part 2(a) found its smallest five-point error, $3.9\times10^{-13}$, at $h=2.7\times10^{-4}$, the same order as $h^*$ (Figure 1). Its neighbors are only about twice as large, so this minimum is less of an outlier than the three-point one, but it still does not carry over: at other angles the best step ranges from $1\times10^{-5}$ to $2.7\times10^{-4}$, while $h^*$ stays between $0.9\times10^{-4}$ and $1.7\times10^{-4}$. We therefore report $h^*\approx1.7\times10^{-4}$ as the best five-point step and use it in all later stress evaluations. Compared with the three-point $h^*$, it allows a step about 85 times larger with a bound about 44 times smaller. As in Part 2(a), the observed error exceeds the bound only at a few round-off-dominated steps (7 of 200, by at most 35\%).
+For comparison, the same sweep as in Part 2(a) found its smallest five-point error, $3.9\times10^{-13}$, at $h=2.7\times10^{-4}$, the same order as $h^*$ (Figure 1). Its neighbours are only two and three times larger, so this minimum is less of an outlier than the three-point one, but it still does not carry over. At the same ten angles the best swept step ranges from $3.0\times10^{-6}$ to $2.7\times10^{-4}$, while $h^*$ stays between $8.2\times10^{-5}$ and $1.7\times10^{-4}$. We therefore report $h^*\approx1.7\times10^{-4}$ as the best five-point step and use it in all later stress evaluations. Compared with the three-point $h^*$, it allows a step about 85 times larger with a bound about 44 times smaller. As in Part 2(a), the observed error exceeds the bound only at a few round-off-dominated steps (7 of 200, by at most 35\%).
 
 \section{Part 3: Numerical Propulsion Speed}
-For each trial $U$, the six coefficients must and the surface stresses must be solved. The force per unit area in the swimming direction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
+For each trial $U$, we solve for the six coefficients and evaluate the surface stresses. The force per unit area in the swimming direction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
 \[
  F_z(U)=\int_0^{2\pi}\!\int_0^\pi \Sigma_z(1,\theta;U)\sin\theta\,d\theta\,d\phi
        =2\pi\int_0^\pi f(\theta)\,d\theta=0,\qquad
  f(\theta)=\Sigma_z(1,\theta;U)\sin\theta .
 \]
-At fixed $\theta$ the force per unit area is the same all the way around the sphere, so the $\phi$ integral contributes exactly $2\pi$. The code applies the one-dimensional composite Simpson rule to the remaining $\theta$ integral. For even $N$, set $h=(b-a)/N$, $\theta_j=a+jh$, and $f_j=f(\theta_j)$. Then
+The flow has no $\phi$ dependence ($\partial/\partial\phi=0$), so $\Sigma_z$ depends on $\theta$ alone. The inner integral is therefore the same for every $\phi$, the outer integral contributes exactly $2\pi$, and a one-dimensional rule in $\theta$ gives the full double integral. The code applies the composite Simpson rule to the remaining $\theta$ integral. For even $N$, set $h=(b-a)/N$, $\theta_j=a+jh$, and $f_j=f(\theta_j)$. Then
 \[
  S_N=\frac h3\left[
  \underbrace{f_0+f_N}_{\text{endpoints}}
  +2\!\!\sum_{j=1}^{N/2-1} f_{2j}
  +4\!\!\sum_{j=1}^{N/2} f_{2j-1}\right].
 \]
-These three terms correspond to the endpoint sum \texttt{x0}, the even-index sum \texttt{x2}, and the odd-index sum \texttt{x1}, respectively, with weights $1,2,4$. Here $a=0$, $b=\pi$, and $N=46$. The force function passed to the root finder returns $F_N(U)=2\pi S_N$.
+These three terms correspond to the endpoint sum \texttt{x0}, the even-index sum \texttt{x2}, and the odd-index sum \texttt{x1}, respectively, with weights $1,2,4$. Here $a=0$ and $b=\pi$. The force function passed to the root finder returns $F_N(U)=2\pi S_N$.
 
 Starting with initial guesses $U_0=0$, $U_1=1$, the secant update is
 \[
  U_{k+1}=U_k-F(U_k)\frac{U_k-U_{k-1}}{F(U_k)-F(U_{k-1})}.
 \]
-Iteration stops at $|U_{k+1}-U_k|\le10^{-5}$. The discrete force changes at a constant rate as $U$ varies, so one update locates the root up to roundoff and a second confirms it's convergence.
+Iteration stops at $|U_{k+1}-U_k|\le10^{-5}$. The right-hand side $\mathbf b$ is linear in $U$, so the coefficients, the stresses and $F_N$ are linear in $U$ as well. The secant line through any two points is then $F_N$ itself, so one update locates the root up to roundoff and a second confirms its convergence.
 
-For $\alpha=\beta=1$, scanning even $N$ from two upward first gave $|U_N-2/3|<10^{-5}$ at $N=46$. We therefore used 46 intervals for the numerical solve.
-\clearpage
+For $\alpha=\beta=1$, scanning even $N$ from two upward first gave $|U_N-2/3|<10^{-5}$ at $N=46$, with the exact $2/3$ from Part 4 as the reference. We therefore used 46 intervals for the numerical solve.
 \tabtitle{Table 2. Polar mesh refinement for $\alpha=\beta=1$ with fixed derivative step.}
 \begin{center}\small
 \begin{tabular}{rrrrrr}\toprule
@@ -150,13 +154,13 @@ Polar intervals $N$&20&40&46&80&92\\\midrule
 Numerical $U_N$&0.6663890&0.6666502&0.6666573&0.6666656&0.6666661\\
 $|U_N-2/3|$&$2.78\,10^{-4}$&$1.65\,10^{-5}$&$9.38\,10^{-6}$&$1.02\,10^{-6}$&$5.81\,10^{-7}$\\\bottomrule
 \end{tabular}\end{center}
-With the project's $N=46$, $U=0.6666572827$ from the root of $2\pi S_{46}(U)=0$. Doubling to 92 intervals reduces the speed error by a factor of 16.2, consistent with fourth-order polar quadrature. The speed errors in Table 2 compare each discrete root with the continuum solution.
+With $N=46$, the root of $2\pi S_{46}(U)=0$ is $U=0.6666572827$. Doubling to 92 intervals reduces the speed error by a factor of 16.2, consistent with the $h^4$ error of composite Simpson quadrature. The speed errors in Table 2 compare each discrete root with the continuum solution.
 
 \section{Part 4: Analytical Solution and Validation}
-Set $\alpha=\beta=1$. The derivation uses analytical methods to verify the force integral. These results serve as reference values for the numerical implementation.
+We solved the problem by hand for $\alpha=\beta=1$ and checked each step symbolically with SymPy in the notebook. These results are the reference values for the numerical work.
 
-\subsection{Derive the boundary system from $\vec v_1,\vec v_2,\vec v_3$}
-The total velocity is $\vec v=\vec v_1+\vec v_2+\vec v_3$. For each mode, evaluate its radial and tangential components at $r=1$ and match them to the prescribed boundary velocity.
+\subsection{Boundary system}
+The total velocity is $\vec v=\vec v_1+\vec v_2+\vec v_3$. For each mode, we evaluate its radial and tangential components at $r=1$ and match them to the prescribed boundary velocity.
 
 For mode 1,
 \[
@@ -166,122 +170,85 @@ Matching $U\cos\theta$ and $(1-U)\sin\theta$ gives
 \[
 C_1+D_1=U,\qquad -C_1+D_1=2(1-U).
 \]
-
-For mode 2 with $\alpha=1$,
-\[
-v_{2r}(1,\theta)=\tfrac14(C_2+D_2)[1+3\cos(2\theta)],\quad v_{2\theta}(1,\theta)=\tfrac12D_2\sin(2\theta).
-\]
-The prescribed components are zero radially and $\frac12\sin(2\theta)$ tangentially, so $C_2+D_2=0$ and $D_2=1$.
-
-For mode 3 with $\beta=1$,
+For mode 2, $v_{2r}(1,\theta)=\tfrac14(C_2+D_2)[1+3\cos(2\theta)]$ must vanish and $v_{2\theta}(1,\theta)=\tfrac12D_2\sin(2\theta)$ must equal $\tfrac{\alpha}{2}\sin(2\theta)$, so $C_2+D_2=0$ and $D_2=\alpha$. For mode 3,
 \[
 v_{3r}(1,\theta)=\tfrac14(C_3+D_3)\cos\theta[-1+5\cos(2\theta)],
 \qquad
-v_{3\theta}(1,\theta)=\tfrac1{16}(C_3+3D_3)\sin\theta[3+5\cos(2\theta)].
+v_{3\theta}(1,\theta)=\tfrac1{16}(C_3+3D_3)\sin\theta[3+5\cos(2\theta)],
 \]
-Matching its prescribed components gives $C_3+D_3=0$ and $C_3+3D_3=2$.
+and matching gives $C_3+D_3=0$ and $C_3+3D_3=2\beta$. These are the six rows of the block system in Part 1. With $\alpha=\beta=1$, solving gives $(C_1,D_1,C_2,D_2,C_3,D_3)=(\frac{3U}{2}-1,\,1-\frac U2,\,-1,\,1,\,-1,\,1)$. For general slip, $(C_2,D_2)=(-\alpha,\alpha)$ and $(C_3,D_3)=(-\beta,\beta)$.
 
-Let $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$. The equations are
+\subsection{Force-free integral}
+Only mode 1 contributes to $F_z$. In the mode-2 and mode-3 terms, $\sigma_{rr}$ is a multiple of $P_2(\cos\theta)$ or $P_3(\cos\theta)$. For example, $3\cos\theta+5\cos3\theta=20\cos^3\theta-12\cos\theta=8P_3(\cos\theta)$. Likewise, $\sigma_{\theta r}$ is a multiple of $V_2$ or $V_3$. With $x=\cos\theta$, the contributions to $\int_0^\pi\Sigma_z\sin\theta\,d\theta$ are $\int_{-1}^1 P_n(x)P_1(x)\,dx$ and $\int_0^\pi V_n V_1\sin\theta\,d\theta$, which vanish for $n\ne1$ by orthogonality. For mode 1 at $r=1$,
 \[
-A\mathbf{x}=\mathbf{b},\quad
-A=\begin{bmatrix}1&1&0&0&0&0\\-1&1&0&0&0&0\\0&0&1&1&0&0\\0&0&0&1&0&0\\0&0&0&0&1&1\\0&0&0&0&1&3\end{bmatrix},\quad
-\mathbf{b}=\begin{bmatrix}U\\2-2U\\0\\1\\0\\2\end{bmatrix}.
-\]
-Solving gives $\mathbf{x}=(\frac{3U}{2}-1,\,1-\frac U2,\,-1,\,1,\,-1,\,1)^T$.
-\clearpage
-\subsection{Combined velocity and pressure}
-Substitute these coefficients into the full velocity and pressure formulas:
-\[
-\begin{aligned}
-v_r(r,\theta)={}&\left(\frac{\frac32U-1}{r}+\frac{1-\frac12U}{r^3}\right)\cos\theta
-+\frac14\left(-\frac1{r^2}+\frac1{r^4}\right)[1+3\cos(2\theta)]\\
-&+\frac14\left(-\frac1{r^3}+\frac1{r^5}\right)\cos\theta[-1+5\cos(2\theta)],\\[3pt]
-v_\theta(r,\theta)={}&\left(-\frac{\frac32U-1}{2r}+\frac{1-\frac12U}{2r^3}\right)\sin\theta+\frac{\sin(2\theta)}{2r^4}\\
-&+\frac1{16}\left(-\frac1{r^3}+\frac3{r^5}\right)\sin\theta[3+5\cos(2\theta)],\\[3pt]
-p(r,\theta)={}&\frac{(\frac32U-1)\cos\theta}{r^2}-\frac{1+3\cos(2\theta)}{2r^3}-\frac{5[3\cos\theta+5\cos(3\theta)]}{16r^4}.
-\end{aligned}
-\]
-\subsection{Stresses while $r$ is variable}
-Treat $U$ as constant and differentiate before substituting any value for $r$:
-\[
-\sigma_{rr}(r,\theta)=-p(r,\theta)+2\frac{\partial v_r}{\partial r}(r,\theta),
+\sigma_{rr}=-C_1\cos\theta+2(-C_1-3D_1)\cos\theta=-(3C_1+6D_1)\cos\theta,
 \]
 \[
-\sigma_{\theta r}(r,\theta)=\frac{\partial v_\theta}{\partial r}(r,\theta)-\frac{v_\theta(r,\theta)}r+\frac1r\frac{\partial v_r}{\partial\theta}(r,\theta).
+\sigma_{\theta r}=\tfrac12(C_1-3D_1)\sin\theta+\tfrac12(C_1-D_1)\sin\theta-(C_1+D_1)\sin\theta=-3D_1\sin\theta.
 \]
-
-\subsection{Vertical force density and force-free integral}
-Form
+Then $\Sigma_z=-(3C_1+6D_1)\cos^2\theta+3D_1\sin^2\theta$. Using $\int_0^\pi\cos^2\theta\sin\theta\,d\theta=\frac23$ and $\int_0^\pi\sin^3\theta\,d\theta=\frac43$,
 \[
-\Sigma_z(r,\theta)=\sigma_{rr}(r,\theta)\cos\theta-\sigma_{\theta r}(r,\theta)\sin\theta.
+F_z=2\pi\left[-(3C_1+6D_1)\tfrac23+3D_1\tfrac43\right]=-4\pi C_1=2\pi(2-3U).
 \]
-Note that the integrand in the force integral has no $\phi$ dependence,
-so we can get rid of the outer integral and multiply the inner integral by $2\pi$. Then set $r=1$ in the force integral:
-\[
-F_z=2\pi\int_0^\pi \Sigma_z(1,\theta)\sin\theta\,d\theta=2\pi(2-3U).
-\]
-The force-free condition gives $U=\frac23$, and therefore
+The force depends only on the Stokeslet coefficient $C_1$, as Lighthill's argument predicts, and it is the same for every $\alpha$ and $\beta$. The force-free condition gives $U=\frac23$, and therefore
 \[
 \boxed{(C_1,D_1,C_2,D_2,C_3,D_3)=\left(0,\frac23,-1,1,-1,1\right).}
 \]
+SymPy returns the same force, speed and coefficients. Table 2 converges to this speed.
 
-\clearpage
 \section{Part 5: Flow Decay and Surface Stresses}
-We use the force-free propulsion speed $U=2/3$ from Part 4 as our reference and the five-point step size $h^*\approx1.7\times10^{-4}$ found in Part 2(b). For the general solution, the boundary solve gives $(C_2,D_2)=(-\alpha,\alpha)$ and $(C_3,D_3)=(-\beta,\beta)$. The force remains $2\pi(2-3U)$ for all nine cases. The five-point formula gives the endpoint slopes needed to clamp the cubic splines. Following the cubic spline formulation and then using the clamped splines specifically, we evaluate the derivative at the end points of our interval.
+The assignment asks for Part 5 once the speed has been obtained, so every case here uses the numerical speed. For each $(\alpha,\beta)$ we repeat the Part 3 solve with $N=46$ and the five-point step $h^*\approx1.7\times10^{-4}$ from Part 2(b). By Part 4 the exact speed is $2/3$ in all nine cases, so the numerical speeds differ from it only by discretization error. The five-point formula also supplies the endpoint slopes that clamp the cubic splines. For knots $x_0<\dots<x_n$, the spline is a cubic on each interval that matches the data at both of its knots. The cubics share first and second derivatives at interior knots, and the slopes at $x_0$ and $x_n$ equal the given values. These conditions form a tridiagonal system for the quadratic coefficients, which we solve by forward elimination and back substitution.
 \subsection{Part 5(a): Flow Decay}
-For each of the nine $(\alpha,\beta)$ pairs, we repeated the speed solve and evaluated $q(r)=\sqrt{v_r^2+v_\theta^2}$ along $\theta=\pi/2$ and $-\pi/2$, the assignment's front and back directions. At the exact force-free speed the component formulas reduce to
+For each of the nine $(\alpha,\beta)$ pairs, we evaluated $q(r)=\sqrt{v_r^2+v_\theta^2}$ along $\theta=\pi/2$ and $-\pi/2$, the assignment's front and back directions. At the exact force-free speed the component formulas reduce to
 \[
  v_r=\tfrac{\alpha}{2}(r^{-2}-r^{-4}),\qquad
  v_\theta=\pm\big[(\tfrac13+\tfrac{\beta}{8})r^{-3}
                  -\tfrac{3\beta}{8}r^{-5}\big].
 \]
-Thus front and back have the same magnitude at every radius. Reversing $\alpha$ reverses $v_r$ and leaves $q$ unchanged. When $|\alpha|=1$, the leading term in $q$ is $1/(2r^2)$; at $\alpha=0$, the selected cases decay as $r^{-3}$. A threshold of $q=0.01$ therefore probes different flow ranges at the same exact swimming speed.
+Since $v_r$ is even in $\theta$ and $v_\theta$ is odd, front and back have the same magnitude at every radius. Reversing $\alpha$ reverses $v_r$ and leaves $q$ unchanged. When $|\alpha|=1$, the leading term in $q$ is $1/(2r^2)$. At $\alpha=0$ the leading term is $(\frac13+\frac\beta8)r^{-3}$, which is nonzero for $\beta\in\{-5,0,5\}$, so these cases decay as $r^{-3}$. A threshold of $q=0.01$ therefore probes different flow ranges at the same exact swimming speed.
 
-The threshold applies the secant method to $q(r)-0.01$, with step tolerance $10^{-6}$. For $|\alpha|=1$ the initial radii were 7 and 8. For $\alpha=0$, the pairs were $(2,2.5)$, $(3,4)$ and $(4,5)$ in increasing $\beta$ order. These values were chosen based on where $q(r) = 0.01$ on the original plots. We report the outer crossing $r_*$, beyond which the speed stays below threshold; distances are measured from the center in body radii.
+The threshold applies the secant method to $q(r)-0.01$, with step tolerance $10^{-6}$. For $|\alpha|=1$ the initial radii were 7 and 8. For $\alpha=0$, the pairs were $(2,2.5)$, $(3,4)$ and $(4,5)$ in increasing $\beta$ order. These values were chosen from where $q(r)=0.01$ on the plotted profiles. We report the outer crossing $r_*$, beyond which the speed stays below threshold, and distances are measured from the center in body radii. The exact-field column repeats the root solve with the coefficients at the exact speed $2/3$.
 \tabtitle{Table 3. Threshold radii and maximum absolute spline errors at the interval midpoints.}
 \begin{center}\small
 \begin{tabular}{rr r rr r r}\toprule
 $\alpha$&$\beta$&Numerical $U$&Front $r_*$&Back $r_*$&Exact-field $r_*$&Max. abs. error\\\midrule
-$-1$&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231582\\
+$-1$&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231578\\
 $-1$&0&0.66666343&7.01528&7.01528&7.01526&0.034603\\
-$-1$&5&0.66663270&7.12024&7.12024&7.11991&0.224043\\
-0&$-5$&0.66669415&2.17834&2.17834&2.17855&0.001680\\
+$-1$&5&0.66663270&7.12024&7.12024&7.11991&0.224011\\
+0&$-5$&0.66669415&2.17834&2.17834&2.17855&0.001681\\
 0&0&0.66666343&3.21838&3.21838&3.21830&0.000693\\
-0&5&0.66663270&4.41881&4.41881&4.41788&0.058197\\
-1&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231584\\
+0&5&0.66663270&4.41881&4.41881&4.41788&0.058170\\
+1&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231578\\
 1&0&0.66666343&7.01528&7.01528&7.01526&0.034603\\
-1&5&0.66663270&7.12024&7.12024&7.11991&0.224032\\\bottomrule
+1&5&0.66663270&7.12024&7.12024&7.11991&0.224011\\\bottomrule
 \end{tabular}\end{center}
 
 \subhead{Interpolation between sampled radii}
-We started at $r=1$ because that is the surface of the squirmer. We stopped at $r_*$ because the speed stays below $0.01$ past that point. We used ten equally spaced nodes from $r=1$ to $r_*$, which gave us nine cubic pieces. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. The five-point endpoint slopes clamp both ends. We compared the spline with the directly evaluated speed at each interval midpoint using the notebook's numerical speed and threshold radius. The last column of Table 3 gives the largest absolute difference for each case.
-\clearpage
+We started at $r=1$ because that is the surface of the squirmer. We stopped at $r_*$ because the speed stays below $0.01$ past that point. We used ten equally spaced knots from $r=1$ to $r_*$, which gave nine cubic pieces, clamped at both ends by five-point slopes. We compared the spline with the directly evaluated speed at each interval midpoint, using the numerical speed and threshold radius for each case. The last column of Table 3 gives the largest absolute difference.
+
 \subhead{Front and back velocity magnitudes for all nine slip combinations}
-\noindent Figures 2--10 use radius $r$ horizontally and dimensionless speed $q$ vertically. The solid blue curve is the analytical front profile; light blue dots trace the coincident back profile. Orange dashes show the clamped spline through the ten sampled radii. A diamond marks the computed outer threshold on the dotted $q=0.01$ line. Vertical scales vary to resolve each profile.
+\noindent Figures 2--10 use radius $r$ horizontally and dimensionless speed $q$ vertically. The solid blue curve is the analytical front profile, and light blue dots trace the coincident back profile. Orange dashes show the clamped spline through the ten sampled radii. A diamond marks the computed outer threshold on the dotted $q=0.01$ line. Vertical scales vary to resolve each profile.
 \begin{center}
 \includegraphics[width=\linewidth]{part-5a-flow-decay.png}
 \end{center}
-The orange spline dips below zero in some panels because the speed drops sharply near $r=1$ and the first interval is wide. Matching the knot values and endpoint slopes still allows the cubic to undershoot between knots. This is a local effect within a piecewise cubic spline.
-\clearpage
+The orange spline dips below zero in some panels because the speed drops sharply near $r=1$ and the first interval is wide. Matching the knot values and endpoint slopes still allows the cubic to undershoot between knots. For $\beta=5$, $v_\theta$ changes sign near $r\approx1.4$, which puts a dip in $q$ there, and a sharp corner when $\alpha=0$. The error is largest in the first interval and shrinks by a factor of three to four per interval further out. More knots, or knots placed closer together near $r=1$, would reduce it.
+
 \subsection{Part 5(b): Surface Stress Profiles}
-For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the reference speed to isolate stress and interpolation errors. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. We use the same five-point step for the velocity derivatives and for the angular endpoint slopes of the stress splines. Figure 11 compares the resulting clamped cubics with independently differentiated velocity formulas at 200 angles.
+For $(-1,5)$, $(0,0)$ and $(1,5)$ we used the numerical speed for each pair. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. We use the same five-point step for the velocity derivatives and for the angular endpoint slopes of the stress splines. Figure 11 compares the resulting clamped cubics with stresses computed from analytically differentiated velocity formulas at 200 angles.
 \begin{center}
 \includegraphics[width=\linewidth]{part-5c-surface-stress-grid.png}\\
 \small Normal (top) and shear (bottom) traction at $r=1$. Solid blue is analytical, dashed orange is the spline, and black dots are numerical stress samples. Each panel has its own vertical scale.
 \end{center}
-For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\sigma_{\theta r}=-2\sin\theta$. We measured the absolute difference between the spline and the analytical stress at the interval midpoints. For $(0,0)$, the largest absolute errors were $0.000157$ for normal stress and $0.000080$ for shear stress. They were $0.017775$ and $0.049928$ for $(-1,5)$, and $0.017775$ and $0.049928$ for $(1,5)$. The additional angular harmonics introduce extrema between knots. Reversing $\alpha$ shifts the stress lobes even though the speed magnitudes in Figures 2--4 and 8--10 agree. The integrated force consequently gives little information about the stress experienced by an individual patch of surface.
+For $(0,0)$ only mode 1 remains, with $C_1=0$ and $D_1=2/3$ at the exact speed. The Part 4 expressions then give $\sigma_{rr}=-4\cos\theta$ and $\sigma_{\theta r}=-2\sin\theta$. We measured the absolute difference between the spline and the analytical stress at the interval midpoints. For $(0,0)$, the largest absolute errors were $0.000157$ for normal stress and $0.000080$ for shear stress. For $(-1,5)$ they were $0.017775$ and $0.049928$, and $(1,5)$ gives the same values. Replacing $\theta$ by $\pi-\theta$ flips the sign of the mode-1 and mode-3 parts of $\sigma_{rr}$ and of the mode-2 part of $\sigma_{\theta r}$. Reversing $\alpha$ therefore reflects both profiles about $\theta=\pi/2$, with $\sigma_{rr}$ also changing sign, and the midpoints are symmetric about $\pi/2$. The additional angular harmonics introduce extrema between knots. Reversing $\alpha$ moves the stress lobes from one end of the body to the other even though the speed magnitudes in Figures 2--4 and 8--10 agree. The integrated force consequently gives little information about the stress experienced by an individual patch of surface.
 
 \section{Conclusion}
-The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
+The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration, as Lighthill's formula $U=\frac13(2B_1-A_1)$ predicts. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow. Adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. That matters for feeding currents, for detection by predators, and for engineered swimmers meant to carry drugs through tissue. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
 
 \paragraph{Group reflection.}
-{We found the final project to be interesting. The end goal of trying to guide vaccines or medications to the desired organs or tissues is intriguing and no small feat. That being said the math behind the scenes seemed a bit drab. Inside the project, we found the methods for determining the optimal h and evaluation of the stress forces and net force to be the most challenging. We feel as though it would have been nice to better understand the theory behind stress forces to visualize the scenario better. We, for the most part, are math majors, not mechanical engineers and do not have a solid understanding of mechanics. If we had more time we could have done XYZ differently.}
-\clearpage
-\appendix
+{We found the final project to be interesting. The end goal of trying to guide vaccines or medications to the desired organs or tissues is intriguing and no small feat. That being said, the math behind the scenes seemed a bit drab. Within the project, we found the methods for determining the optimal $h$ and evaluating the stresses and net force to be the most challenging. It would have been nice to better understand the theory behind the stresses to visualize the scenario better. Three of us are math majors rather than mechanical engineers, and do not have a solid background in mechanics. Two of us are computer engineering majors who understand mechanics even less. With more time, we would have placed the spline knots closer together near the surface, used a bracketing root finder for the threshold radius, and written tests comparing every numerical stress with its analytical value.}
 
+\section*{Author Contributions}
+\emph{Andrew Agrusa was assigned Problem 3. He wrote the composite Simpson quadrature, the secant method and the propulsion-speed solve, chose the number of intervals, and assembled the first full draft of the report. Theodore Akritidis set up the project repository. He was assigned Problem 1 and Part 2(b), reworked the Gaussian elimination, wrote the SOR iteration and the condition numbers, and derived the five-point formula and its error bound. He assembled the notebook, fixed the coefficient ordering in the stress functions, and checked Problem 4 with Liam Easley, catching an error in the derivation. Liam Easley was assigned Problem 4. He derived the analytical solution, wrote the SymPy verification with Theodore Akritidis, set up the report template, and wrote the Part 4 section. Nam Nguyen was assigned Problem 5. He wrote the first function for Gaussian elimination for Problem 1, the flow-decay and threshold calculations, the clamped spline routines and the Part 5 figures, and wrote the Part 5 section. Bowden Widmann was assigned Part 2(a). He wrote the three-point formula and its step-size analysis, the stress functions used in Parts 3 and 5, the Part 2 section and Figure 1.}
 
 \bibliography{references}
-\section*{Author Contributions}
-\emph{Andrew Agrusa was assigned problem 3 and completed code and materials for that problem. [Second author] was assigned [task] and completed [specific contribution]. Liam Easley was assigned problem and completed the analytical verification of problems 1-3. Nam Nguyen was assigned Problem 5 and completed the code and materials. Bowden Widmann was assigned 2a and completed code and materials for that problem.}
-% Optional acknowledgement: add before the bibliography if needed.
 \end{document}
