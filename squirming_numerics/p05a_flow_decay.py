@@ -5,16 +5,17 @@ from p01_linear_system import build_system, gaussian_elimination
 from p02b_five_point import forward_5_point
 from p03_root_finding import secant
 from p05b_interpolation import clamped_spline, evaluate_spline
+from p03_propulsion_speed import root_finding_equation
 
 alpha_values = [-1, 0, 1]
 beta_values = [-5, 0, 5]
-U = 2/3
 theta_front = np.pi/2
 theta_back = -np.pi/2
 v_target = 0.01
 h = 2.7e-4
 
 #Points to plot curve
+# the surface of the squirmer is r = 1, so the grid starts there
 r_values = np.linspace(1, 10, 200)
 
 #Points to plot the spline
@@ -27,16 +28,19 @@ r_sample = np.linspace(1, 10, 15)
 for alpha in alpha_values:
     for beta in beta_values:
 
+        # the propulsion speed is found the same way as problem 3, using this alpha and beta in the boundary conditions
+        U = secant(0.0, 1.0, 1e-5, 10000, lambda u: root_finding_equation(u, alpha, beta))
+
         #builds the system
-        A, rhs = build_system(U, alpha, beta)
+        mat_A, rhs = build_system(U, alpha, beta)
 
         #stores coefficients as each value
-        coefficients = gaussian_elimination(A, rhs)
+        coefficients = gaussian_elimination(mat_A, rhs)
         c1, d1, c2, d2, c3, d3 = coefficients
 
 
 
-        print(f"\nalpha = {alpha}, beta = {beta}")
+        print(f"\nalpha = {alpha}, beta = {beta}, U = {U:.6f}")
 
         #front velocity magnitude
         magnitude_front = velocity_magnitude(r_values, theta_front, c1, d1, c2, d2, c3, d3)

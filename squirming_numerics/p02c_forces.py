@@ -7,9 +7,8 @@ from p02b_five_point import forward_5_point_difference
 # from part 2b
 h_opt = 2.7e-4
 
-# coefficients is the problem 1 solution, in the order build_system solves for: [C1, D1, C2, D2, C3, D3]
-# vr, vtheta and pressure take them as (c1, c2, c3, d1, d2, d3), so they are unpacked and reordered here
-# did this to match existing code
+# coefficients is the problem 1 solution, in the order build_system solves for, which is C1, D1, C2, D2, C3, D3
+# vr, vtheta and pressure take the coefficients in that same order, so they are passed straight through
 
 
 # sigma_rr = -p + 2 dvr/dr
