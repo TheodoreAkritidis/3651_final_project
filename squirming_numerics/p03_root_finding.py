@@ -1,5 +1,4 @@
 # Code for the root finding method. I chose secant method
-#from typing import List
 from collections.abc import Callable
 
 def secant(p0 : float, p1 : float, tol: float, n : int, f : Callable[[float], float]) -> float:
@@ -7,13 +6,8 @@ def secant(p0 : float, p1 : float, tol: float, n : int, f : Callable[[float], fl
     p: float = 0
     q0 : float = f(p0)
     q1 : float = f(p1)
-    # Useful for error bound calculations, not sure if they're needed yet
-    #p_val : List[float] = []
-    #iterations : List[int] = []
     while(count < n):
         p = p1 - q1 * (p1-p0)/(q1-q0)
-        #p_val.append(p)
-        #iterations.append(count)
         if (abs(p-p1) <= tol):
             return p
         else:
