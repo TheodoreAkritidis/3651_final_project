@@ -15,16 +15,16 @@ h_opt = 2.7e-4
 # sigma_rr = -p + 2 dvr/dr
 def sigmarr(r, theta, coefficients, h = h_opt):
     c1, d1, c2, d2, c3, d3 = coefficients
-    vr_f = lambda R, T: vr(R, T, c1, c2, c3, d1, d2, d3)
+    vr_f = lambda R, T: vr(R, T, c1, d1, c2, d2, c3, d3)
 
     dvr_dr = forward_5_point_difference(vr_f, r, theta, h, 'r')
-    return -pressure(r, theta, c1, c2, c3, d1, d2, d3) + 2 * dvr_dr
+    return -pressure(r, theta, c1, d1, c2, d2, c3, d3) + 2 * dvr_dr
 
 # sigma_theta_r = dvtheta/dr - vtheta/r + (1/r) dvr/dtheta
 def sigmatr(r, theta, coefficients, h = h_opt):
     c1, d1, c2, d2, c3, d3 = coefficients
-    vr_f = lambda R, T: vr(R, T, c1, c2, c3, d1, d2, d3)
-    vtheta_f = lambda R, T: vtheta(R, T, c1, c2, c3, d1, d2, d3)
+    vr_f = lambda R, T: vr(R, T, c1, d1, c2, d2, c3, d3)
+    vtheta_f = lambda R, T: vtheta(R, T, c1, d1, c2, d2, c3, d3)
 
     dvtheta_dr = forward_5_point_difference(vtheta_f, r, theta, h, 'r')
     dvr_dtheta = forward_5_point_difference(vr_f, r, theta, h, 'theta')
