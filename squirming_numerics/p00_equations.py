@@ -39,6 +39,11 @@ def analytical_dvtheta_dr(r, theta, c1, d1, c2, d2, c3, d3):
              np.sin(theta) * (3 + 5 * np.cos(2 * theta)))
     return term1 + term2 + term3
 
+def pressure(r, theta, c1, c2, c3, d1, d2, d3):
+    term1 = (c1 / (r**2)) * np.cos(theta)
+    term2 = (c2 / (2.0 * r**3)) * (1.0 + 3.0 * np.cos(2.0 * theta))
+    term3 = (5.0 * c3 / (16.0 * r**4)) * (3.0 * np.cos(theta) + 5.0 * np.cos(3.0 * theta))
+    return term1 + term2 + term3
 
 #Calculates the magnitude of the velocity function
 #used in part 5
