@@ -219,7 +219,7 @@ The force-free condition gives $U=\frac23$, and therefore
 \[
 \boxed{(C_1,D_1,C_2,D_2,C_3,D_3)=\left(0,\frac23,-1,1,-1,1\right).}
 \]
-The $1/r$ velocity term disappears with $C_1$. The higher modes still carry local traction. As a pointwise check, the numerical stresses at $\theta=\pi/4$ are $\sigma_{rr}=-3.06326208$ and $\sigma_{\theta r}=-5.77036886$. At $\theta=0$ the analytical normal stress is $-7.5$. Passing the interleaved coefficient vector directly into the original pressure routine instead gives $-10.83333333$ for that stress. All validated profiles here pass the pressure amplitudes as $(C_1,C_2,C_3,D_1,D_2,D_3)$ in both the numerical and reference calculations. For the unit-amplitude case the misplaced second pressure mode is even about the equator. Its axial projection is odd there, so its error cancels in the integral. This explains how the original runner can reproduce the speed while giving an incorrect pole stress.
+
 \clearpage
 \section{Part 5: Flow Decay and Surface Stresses}
 At general amplitudes, the boundary solve gives $(C_2,D_2)=(-\alpha,\alpha)$ and $(C_3,D_3)=(-\beta,\beta)$. The force remains $2\pi(2-3U)$ for all nine cases. To see the cancellation, substitute $x=\cos\theta$ in the surface integral. The second mode has an odd axial integrand on $[-1,1]$. The third contributes $\beta(-100x^4+102x^2-14)/8$ before azimuthal integration. Its integral vanishes because $-100(2/5)+102(2/3)-14(2)=0$. The force-free speed is therefore independent of both higher modes.
@@ -278,7 +278,6 @@ For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\
 \section{Conclusion}
 The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
 
-One challenge in interpreting this calculation is choosing what to validate. A speed check passed even with an incorrectly ordered pressure argument, and interpolation at the knots would have missed a negative predicted magnitude. A pole stress and independent midpoint comparisons exposed both effects. A further experiment could place knots adaptively and compare the number of velocity evaluations needed to resolve every threshold crossing. 
 \emph{[Group reflection: add what your group found most interesting or challenging, how you handled it, and what you would explore next.]}
 \clearpage
 \appendix
@@ -289,30 +288,6 @@ h_{i-1}c_{i-1}+2(h_{i-1}+h_i)c_i+h_i c_{i+1}=3(\delta_i-\delta_{i-1}).
 \]
 The endpoint rows are $2h_0c_0+h_0c_1=3(\delta_0-S'_0)$ and $h_{n-1}c_{n-1}+2h_{n-1}c_n=3(S'_n-\delta_{n-1})$, where the primed quantities are prescribed endpoint slopes. Forward elimination and back substitution give $c_i$, then $b_i=\delta_i-h_i(2c_i+c_{i+1})/3$ and $d_i=(c_{i+1}-c_i)/(3h_i)$. The interval containing each query point determines which cubic to evaluate.
 
-\section{Mathematica verification}
-The following definitions follow the same order. Mathematica differentiates with $r$ symbolic. The replacement $r\to1$ is applied after the integration.
-\begingroup\footnotesize
-\begin{verbatim}
-ClearAll[p, vr, vt, sigmarr, sigmatr, sumz, t, r, u]
-p[t_, r_] := (Cos[t]*((3/2)*u - 1)/r^2
-  - (1/2)*(1 + 3*Cos[2*t])/r^3
-  - (5/16)*(3*Cos[t] + 5*Cos[3*t])/r^4)
-vr[t_, r_] := ((((3/2)*u - 1)/r + (1 - u/2)/r^3)*Cos[t]
-  + (1/4)*(-1/r^2 + 1/r^4)*(1 + 3*Cos[2*t])
-  + (1/4)*(-1/r^3 + 1/r^5)*Cos[t]*(-1 + 5*Cos[2*t]))
-vt[t_, r_] := ((-(1/2)*((3/2)*u - 1)/r + (1/2)*(1 - u/2)/r^3)*Sin[t]
-  + (1/2)*(1/r^4)*Sin[2*t]
-  + (1/16)*(-1/r^3 + 3/r^5)*Sin[t]*(3 + 5*Cos[2*t]))
-sigmarr[t_, r_] := -p[t, r] + 2*D[vr[t, r], r]
-sigmatr[t_, r_] := D[vt[t, r], r] - vt[t, r]/r + D[vr[t, r], t]/r
-sumz[t_, r_] := sigmarr[t, r]*Cos[t] - sigmatr[t, r]*Sin[t]
-force = FullSimplify[
-  2*Pi*Integrate[Sin[t]*sumz[t, r], {t, 0, Pi}] /. r -> 1
-]
-Solve[force == 0, u]
-\end{verbatim}
-\endgroup
-The force expression is $2\pi(2-3u)$, and Mathematica returns $u=2/3$. Independent symbolic integration using the project's SymPy derivation gives the same force and speed.
 \bibliography{references}
 \section*{Author Contributions}
 \emph{Andrew Agrusa was assigned problem 3 and completed code and materials for that problem. [Second author] was assigned [task] and completed [specific contribution]. [Third author] was assigned [task] and completed [specific contribution]. [Fourth author] was assigned [task] and completed [specific contribution]. [Fifth author] was assigned [task] and completed [specific contribution].}
