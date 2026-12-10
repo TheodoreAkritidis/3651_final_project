@@ -86,7 +86,7 @@ for alpha in alpha_values:
 
 
 
-        r_sample = np.linspace(1, r_front, 6)
+        r_sample = np.linspace(1, r_front, 10)
 
         #magnitudes of the points used to construct the spline
         magnitude_sample =velocity_magnitude(r_sample, theta_front,
@@ -117,7 +117,7 @@ for alpha in alpha_values:
                 f" + ({d[i]:.6f})(r - {r_sample[i]:.4f})^3"
             )
 
-        r_spline = np.linspace(1, r_front, 6)
+        r_spline = np.linspace(1, r_front, 10)
 
         magnitude_spline = evaluate_spline(r_spline, r_sample,
         a, b, c, d)
@@ -131,7 +131,7 @@ for alpha in alpha_values:
             c1, d1, c2, d2, c3, d3)
 
         errors = np.abs(direct_intermediate - spline_intermediate)
-        print(errors, f"Maximum midpoint spline error: {np.max(errors):.6f}")
+        print(errors, f"Maximum absolute spline error: {np.max(errors):.6f}")
 
         plt.figure()
 
