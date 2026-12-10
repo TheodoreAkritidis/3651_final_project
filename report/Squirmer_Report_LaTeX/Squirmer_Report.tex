@@ -3,15 +3,20 @@
 \usepackage{lmodern,amsmath,booktabs,graphicx,xcolor}
 \definecolor{ink}{HTML}{194F60}
 \definecolor{rust}{HTML}{A64623}
-\author{[First author]}
+\author{Andrew Agrusa}
 \affiliation{[Department and institution]}
 \email{[Contact email]}
 \author{[Second author]}
 \affiliation{[Department and institution]}
-% Add authors or \alsoaffiliation as appropriate.
+\author{[Third author]}
+\affiliation{[Department and institution]}
+\author{[Fourth author]}
+\affiliation{[Department and institution]}
+\author{[Fifth author]}
+\affiliation{[Department and institution]}
 \title{Force-Free Swimming of a Spherical Squirmer:\\ Speed, Surface Stresses, and Flow Decay}
 \keywords{squirmer, low Reynolds number, Stokes flow, numerical methods}
-\setkeys{acs}{articletitle=true,keywords=true}
+\setkeys{acs}{articletitle=true}
 \makeatletter
 \input{size11.clo}
 \makeatother
@@ -28,7 +33,7 @@
 \newcommand{\figcell}[3]{\begin{minipage}[t]{.321\linewidth}\centering{\small\sffamily\bfseries #1}\par\includegraphics[width=\linewidth]{figures/#2}\par{\scriptsize\sffamily #3}\end{minipage}}
 \begin{document}
 \begin{abstract}
-A spherical swimmer can exert substantial local stresses while the total force in its swimming direction vanishes. We determined its dimensionless speed by solving a six-coefficient boundary system, differentiating the velocity at the surface, and finding the zero of a numerically integrated force. For unit second- and third-mode amplitudes, composite Simpson quadrature with 62 polar intervals and a secant solve gave $U=0.6666638393$, within $2.83\times10^{-6}$ of the exact $2/3$. Varying the two higher modes left the exact propulsion speed fixed but moved the outer $0.01$-speed threshold from 2.18 to 7.12 body radii. A six-knot cubic spline reproduced some profiles poorly near the surface, even when it agreed at every sampled radius.
+A spherical swimmer can exert substantial local stresses while the total force in its swimming direction vanishes. We determined its dimensionless speed by solving a six-coefficient boundary system, differentiating the velocity at the surface, and finding the zero of a numerically integrated force. For unit second- and third-mode amplitudes, composite Simpson quadrature with 46 polar intervals and a secant solve gave $U=0.6666572827$, within $9.38\times10^{-6}$ of the exact $2/3$. Varying the two higher modes left the exact propulsion speed fixed but moved the outer $0.01$-speed threshold from 2.18 to 7.12 body radii. A six-knot cubic spline reproduced some profiles poorly near the surface, even when it agreed at every sampled radius.
 \end{abstract}
 \section{Introduction}
 At the scale where viscous stresses dominate inertia, the instantaneous surface motion of a microorganism determines the surrounding flow. For a sphere of unit radius, the spherical polar angle $\theta$ is measured from the swimming axis $z$. The dimensionless tangential slip in this project is
@@ -111,7 +116,7 @@ $h$&Absolute error&Bound ($M_5=f_{\max}=e^{5h}$)&Error ratio\\\midrule
 Halving $h$ reduces the error by a factor approaching $2^4=16$. On the velocity test, the five-point minimum was $3.88\times10^{-13}$ at $h=2.73644\times10^{-4}$ (Figure 1). The rounded production step $2.7\times10^{-4}$ gave an error of $7.97\times10^{-13}$, using a step about 300 times larger than the best tested three-point step.
 
 \section{Part 3: Numerical Propulsion Speed}
-For each trial $U$, solve for the six coefficients and evaluate the surface stresses. The axial traction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's force-free condition therefore reduces to
+For each trial $U$, solve for the six coefficients and evaluate the surface stresses. The axial traction is $\Sigma_z=\sigma_{rr}\cos\theta-\sigma_{\theta r}\sin\theta$. On the unit sphere the surface area element is $\sin\theta\,d\theta\,d\phi$. The assignment's integral therefore reduces to
 \[
  F_z(U)=\int_0^{2\pi}\!\int_0^\pi \Sigma_z(1,\theta;U)\sin\theta\,d\theta\,d\phi
        =2\pi\int_0^\pi f(\theta)\,d\theta=0,\qquad
@@ -124,24 +129,24 @@ At fixed $\theta$ the traction is the same all the way around the sphere, so the
  +2\!\!\sum_{j=1}^{N/2-1} f_{2j}
  +4\!\!\sum_{j=1}^{N/2} f_{2j-1}\right].
 \]
-These three terms correspond to the endpoint sum \texttt{x0}, the even-index sum \texttt{x2}, and the odd-index sum \texttt{x1}, respectively, with weights $1,2,4$. Here $a=0$, $b=\pi$, and $N=62$. The force function passed to the root finder returns $F_N(U)=2\pi S_N$.
+These three terms correspond to the endpoint sum \texttt{x0}, the even-index sum \texttt{x2}, and the odd-index sum \texttt{x1}, respectively, with weights $1,2,4$. Here $a=0$, $b=\pi$, and $N=46$. The force function passed to the root finder returns $F_N(U)=2\pi S_N$.
 
 Starting with $U_0=0$, $U_1=1$, the secant update is
 \[
  U_{k+1}=U_k-F(U_k)\frac{U_k-U_{k-1}}{F(U_k)-F(U_{k-1})}.
 \]
-Iteration stops at $|U_{k+1}-U_k|\le10^{-5}$. The discrete force is affine in $U$, so one update locates the root to roundoff and a second confirms convergence.
+Iteration stops at $|U_{k+1}-U_k|\le10^{-5}$. The discrete force changes at a constant rate as $U$ varies, so one update locates the root up to roundoff and a second confirms it's convergence.
 
-For $\alpha=\beta=1$, scanning even $N$ from two upward first gave $|U_N-2/3|<10^{-5}$ at $N=46$. We used the project setting $N=62$.
+For $\alpha=\beta=1$, scanning even $N$ from two upward first gave $|U_N-2/3|<10^{-5}$ at $N=46$. We therefore used 46 intervals for the numerical solve.
 \clearpage
 \tabtitle{Table 2. Polar mesh refinement for $\alpha=\beta=1$ with fixed derivative step.}
 \begin{center}\small
 \begin{tabular}{rrrrrr}\toprule
-Polar intervals $N$&20&40&62&80&124\\\midrule
-Numerical $U_N$&0.6663890&0.6666502&0.6666638&0.6666656&0.6666665\\
-$|U_N-2/3|$&$2.78\,10^{-4}$&$1.65\,10^{-5}$&$2.83\,10^{-6}$&$1.02\,10^{-6}$&$1.76\,10^{-7}$\\\bottomrule
+Polar intervals $N$&20&40&46&80&92\\\midrule
+Numerical $U_N$&0.6663890&0.6666502&0.6666573&0.6666656&0.6666661\\
+$|U_N-2/3|$&$2.78\,10^{-4}$&$1.65\,10^{-5}$&$9.38\,10^{-6}$&$1.02\,10^{-6}$&$5.81\,10^{-7}$\\\bottomrule
 \end{tabular}\end{center}
-With the project's $N=62$, $U=0.6666638393$ from the root of $2\pi S_{62}(U)=0$. Doubling to 124 intervals reduces the speed error by a factor of 16.1, consistent with fourth-order polar quadrature. The speed errors in Table 2 compare each discrete root with the continuum solution.
+With the project's $N=46$, $U=0.6666572827$ from the root of $2\pi S_{46}(U)=0$. Doubling to 92 intervals reduces the speed error by a factor of 16.2, consistent with fourth-order polar quadrature. The speed errors in Table 2 compare each discrete root with the continuum solution.
 
 \section{Part 4: Analytical Solution and Validation}
 Set $\alpha=\beta=1$. The derivation follows the handwritten work and uses Mathematica to verify the force integral. The analytic results serve as reference values for the numerical implementation.
@@ -232,17 +237,17 @@ The threshold solve applies the secant method to $q(r)-0.01$, with step toleranc
 \begin{center}\small
 \begin{tabular}{rr r rr r r}\toprule
 $\alpha$&$\beta$&Numerical $U$&Front $r_*$&Back $r_*$&Exact-field $r_*$&Midpoint error\\\midrule
-$-1$&$-5$&0.66667493&7.00826&7.00826&7.00823&0.79253\\
-$-1$&0&0.66666569&7.01527&7.01527&7.01526&0.09636\\
-$-1$&5&0.66665645&7.12001&7.12001&7.11991&0.79966\\
-0&$-5$&0.66667493&2.17849&2.17849&2.17855&0.01265\\
-0&0&0.66666569&3.21832&3.21832&3.21830&0.00455\\
-0&5&0.66665645&4.41816&4.41816&4.41788&0.16261\\
-1&$-5$&0.66667493&7.00826&7.00826&7.00823&0.79253\\
-1&0&0.66666569&7.01527&7.01527&7.01526&0.09636\\
-1&5&0.66665645&7.12001&7.12001&7.11991&0.79966\\\bottomrule
+$-1$&$-5$&0.66669415&7.00831&7.00831&7.00823&0.79255\\
+$-1$&0&0.66666343&7.01528&7.01528&7.01526&0.09636\\
+$-1$&5&0.66663270&7.12024&7.12024&7.11991&0.79972\\
+0&$-5$&0.66669415&2.17834&2.17834&2.17855&0.01266\\
+0&0&0.66666343&3.21838&3.21838&3.21830&0.00455\\
+0&5&0.66663270&4.41881&4.41881&4.41788&0.16270\\
+1&$-5$&0.66669415&7.00831&7.00831&7.00823&0.79255\\
+1&0&0.66666343&7.01528&7.01528&7.01526&0.09636\\
+1&5&0.66663270&7.12024&7.12024&7.11991&0.79972\\\bottomrule
 \end{tabular}\end{center}
-The exact-field column solves the same scalar equation with $U=2/3$. The small numerical variation in $U$ across $\beta$ reflects the finite polar grid; for $\beta=5$ the speed error is about $1.02\times10^{-5}$. At $(0,5)$ the first downward crossing occurs at $r=1.37995$, followed by an upward crossing at $1.42013$. Opposing $r^{-3}$ and $r^{-5}$ contributions nearly cancel there. Only the third crossing at $4.41816$ describes the outer decay distance. At $(0,0)$ a separate check is immediate: $q=1/(3r^3)$ gives $r_*=(100/3)^{1/3}=3.21830$.
+The exact-field column solves the same scalar equation with $U=2/3$. The small numerical variation in $U$ across $\beta$ reflects the finite polar grid; for $\beta=5$ the speed error is about $3.40\times10^{-5}$. At $(0,5)$ the first downward crossing occurs at $r=1.37993$, followed by an upward crossing at $1.42009$. Opposing $r^{-3}$ and $r^{-5}$ contributions nearly cancel there. Only the third crossing at $4.41881$ describes the outer decay distance. At $(0,0)$ a separate check is immediate: $q=1/(3r^3)$ gives $r_*=(100/3)^{1/3}=3.21830$.
 
 \subhead{Interpolation between sampled radii}
 Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. Five-point endpoint slopes with $h=2.7\times10^{-4}$ clamp both ends. The appendix gives the tridiagonal equations. Evaluating each cubic inside its interval produces the curves on the next page. All errors in Table 3 compare a numerical spline against the exact-speed analytical field.
@@ -260,7 +265,7 @@ Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. 
 \figcell{Figure 9}{flow21}{$\alpha=1,\ \beta=0$}\hfill
 \figcell{Figure 10}{flow22}{$\alpha=1,\ \beta=5$}
 \end{center}
-The negative spline values in several panels expose an interpolation error: a cubic that matches endpoint slopes and knot values can still undershoot zero. The threshold solver evaluates the velocity field directly, so those undershoots do not enter the reported distances. For $(1,5)$, the interval spacing is about $1.22$ radii with six knots, too coarse for the sharp decrease just outside the body. Increasing the knot count to 11, 21, and 41 reduces the largest midpoint error from $0.800$ to $0.162$, $0.0192$, and $0.00322$, respectively. For a fixed sample budget, placing additional knots near the surface would target the region of steepest change.
+The negative spline values in several panels expose an interpolation error: a cubic that matches endpoint slopes and knot values can still undershoot zero. The threshold solver evaluates the velocity field directly, so those undershoots do not enter the reported distances. For $(1,5)$, the interval spacing is about $1.22$ radii with six knots, too coarse for the sharp decrease just outside the body. Increasing the knot count to 11, 21, and 41 reduces the largest midpoint error from $0.800$ to $0.162$, $0.0192$, and $0.00324$, respectively. For a fixed sample budget, placing additional knots near the surface would target the region of steepest change.
 \clearpage
 \subsection{Part 5(b): Surface Stress Profiles}
 For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the validated $U=2/3$ to isolate stress and interpolation errors. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. The inner velocity differences use $h=2.7\times10^{-4}$; the outer five-point differences that estimate spline endpoint slopes use $h=10^{-3}$ in angle. Figure 11 compares the resulting clamped cubics with independently differentiated velocity formulas at 200 angles.
@@ -271,9 +276,10 @@ For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the validated $U=2/3$ to isolate stre
 For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\sigma_{\theta r}=-2\sin\theta$. The largest absolute errors at the nine angular midpoints were $1.57\times10^{-4}$ and $7.96\times10^{-5}$, respectively. With $\beta=5$, both signs of $\alpha$ gave corresponding maxima of $0.0178$ and $0.0499$. The additional angular harmonics introduce extrema between knots. Reversing $\alpha$ shifts the stress lobes even though the speed magnitudes in Figures 2--4 and 8--10 agree. The integrated force consequently gives little information about the stress experienced by an individual patch of surface.
 
 \section{Conclusion}
-The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $2.83\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
+The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
 
-One challenge in interpreting this calculation is choosing what to validate. A speed check passed even with an incorrectly ordered pressure argument, and interpolation at the knots would have missed a negative predicted magnitude. A pole stress and independent midpoint comparisons exposed both effects. A further experiment could place knots adaptively and compare the number of velocity evaluations needed to resolve every threshold crossing. \emph{[Group reflection: add what your group found most interesting or challenging, how you handled it, and what you would explore next.]}
+One challenge in interpreting this calculation is choosing what to validate. A speed check passed even with an incorrectly ordered pressure argument, and interpolation at the knots would have missed a negative predicted magnitude. A pole stress and independent midpoint comparisons exposed both effects. A further experiment could place knots adaptively and compare the number of velocity evaluations needed to resolve every threshold crossing. 
+\emph{[Group reflection: add what your group found most interesting or challenging, how you handled it, and what you would explore next.]}
 \clearpage
 \appendix
 \section{Supplementary Derivations, Tables, and Figures}
@@ -309,6 +315,6 @@ Solve[force == 0, u]
 The force expression is $2\pi(2-3u)$, and Mathematica returns $u=2/3$. Independent symbolic integration using the project's SymPy derivation gives the same force and speed.
 \bibliography{references}
 \section*{Author Contributions}
-\emph{[First author] was assigned [specific tasks] and completed [methods, figures, verification, or writing]. [Second author] was assigned [specific tasks] and completed [specific work]. [Add remaining contributors and describe any shared work or changes in assignments.]}
+\emph{Andrew Agrusa was assigned problem 3 and completed code and materials for that problem. [Second author] was assigned [task] and completed [specific contribution]. [Third author] was assigned [task] and completed [specific contribution]. [Fourth author] was assigned [task] and completed [specific contribution]. [Fifth author] was assigned [task] and completed [specific contribution].}
 % Optional acknowledgement: add before the bibliography if needed.
 \end{document}
