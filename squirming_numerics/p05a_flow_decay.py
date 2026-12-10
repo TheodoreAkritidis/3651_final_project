@@ -74,7 +74,13 @@ for alpha in alpha_values:
         print(f"Back threshold:  r = {r_back:.4f}")
 
 
-        #Building the spline
+
+
+
+        #Building the clamped cubic spline
+
+
+
 
         r_sample = np.linspace(1, r_front, 6)
 
@@ -93,6 +99,19 @@ for alpha in alpha_values:
 
         #Constructing the spline
         a, b, c, d = clamped_spline(r_sample, magnitude_sample, FP0, FPN)
+
+        print("\nSpline equations:")
+
+        for i in range(len(r_sample) - 1):
+
+            print(f"\nInterval: [{r_sample[i]:.4f}, {r_sample[i + 1]:.4f}]")
+
+            print(
+                f"S_{i}(r) = {a[i]:.6f}"
+                f" + ({b[i]:.6f})(r - {r_sample[i]:.4f})"
+                f" + ({c[i]:.6f})(r - {r_sample[i]:.4f})^2"
+                f" + ({d[i]:.6f})(r - {r_sample[i]:.4f})^3"
+            )
 
         r_spline = np.linspace(1, r_front, 6)
 
