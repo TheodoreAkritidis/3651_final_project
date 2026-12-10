@@ -227,7 +227,7 @@ The force-free condition gives $U=\frac23$, and therefore
 
 \clearpage
 \section{Part 5: Flow Decay and Surface Stresses}
-We use the force-free propulsion speed $U=2/3$ from Part 4 as our reference and the five-point step size $h^*\approx1.7\times10^{-4}$ found in Part 2(b). For the general solution, the boundary solve gives $(C_2,D_2)=(-\alpha,\alpha)$ and $(C_3,D_3)=(-\beta,\beta)$. The force remains $2\pi(2-3U)$ for all nine cases. The five-point formula gives the endpoint slopes needed to clamp the cubic splines.
+We use the force-free propulsion speed $U=2/3$ from Part 4 as our reference and the five-point step size $h^*\approx1.7\times10^{-4}$ found in Part 2(b). For the general solution, the boundary solve gives $(C_2,D_2)=(-\alpha,\alpha)$ and $(C_3,D_3)=(-\beta,\beta)$. The force remains $2\pi(2-3U)$ for all nine cases. The five-point formula gives the endpoint slopes needed to clamp the cubic splines. Following the cubic spline formulation and then using the clamped splines specifically, we evaluate the derivative at the end points of our interval.
 \subsection{Part 5(a): Flow Decay}
 For each of the nine $(\alpha,\beta)$ pairs, we repeated the speed solve and evaluated $q(r)=\sqrt{v_r^2+v_\theta^2}$ along $\theta=\pi/2$ and $-\pi/2$, the assignment's front and back directions. At the exact force-free speed the component formulas reduce to
 \[
@@ -237,7 +237,7 @@ For each of the nine $(\alpha,\beta)$ pairs, we repeated the speed solve and eva
 \]
 Thus front and back have the same magnitude at every radius. Reversing $\alpha$ reverses $v_r$ and leaves $q$ unchanged. When $|\alpha|=1$, the leading term in $q$ is $1/(2r^2)$; at $\alpha=0$, the selected cases decay as $r^{-3}$. A threshold of $q=0.01$ therefore probes different flow ranges at the same exact swimming speed.
 
-The threshold solve applies the secant method to $q(r)-0.01$, with step tolerance $10^{-6}$. For $|\alpha|=1$ the initial radii were 7 and 8. For $\alpha=0$, the pairs were $(2,2.5)$, $(3,4)$ and $(4,5)$ in increasing $\beta$ order. These values were chosen based on where $q(r) = 0.01$ on the original plots. We report the outer crossing $r_*$, beyond which the speed stays below threshold; distances are measured from the center in body radii.
+The threshold applies the secant method to $q(r)-0.01$, with step tolerance $10^{-6}$. For $|\alpha|=1$ the initial radii were 7 and 8. For $\alpha=0$, the pairs were $(2,2.5)$, $(3,4)$ and $(4,5)$ in increasing $\beta$ order. These values were chosen based on where $q(r) = 0.01$ on the original plots. We report the outer crossing $r_*$, beyond which the speed stays below threshold; distances are measured from the center in body radii.
 \tabtitle{Table 3. Threshold radii and upper bounds on the absolute spline error.}
 \begin{center}\small
 \begin{tabular}{rr r rr r r}\toprule
@@ -252,7 +252,6 @@ $-1$&5&0.66663270&7.12024&7.12024&7.11991&0.9625\\
 1&0&0.66666343&7.01528&7.01528&7.01526&0.1232\\
 1&5&0.66663270&7.12024&7.12024&7.11991&0.9625\\\bottomrule
 \end{tabular}\end{center}
-The exact-field column solves the same scalar equation using the reference speed. The small numerical variation in $U$ across $\beta$ reflects the finite polar grid; for $\beta=5$ the speed error is about $3.40\times10^{-5}$. At $(0,5)$ the first downward crossing occurs at $r=1.37993$, followed by an upward crossing at $1.42009$. Opposing $r^{-3}$ and $r^{-5}$ contributions nearly cancel there. Only the third crossing at $4.41881$ describes the outer decay distance. At $(0,0)$ a separate check is immediate: $q=1/(3r^3)$ gives $r_*=(100/3)^{1/3}=3.21830$.
 
 \subhead{Interpolation between sampled radii}
 Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. The five-point endpoint slopes clamp both ends. Table 3 bounds the absolute difference from the analytical field over the full spline range. The appendix gives the tridiagonal equations.
@@ -279,12 +278,7 @@ The three-mode squirmer swims at $U=2/3$ because only the first angular mode sur
 If we had more time we could approached the problem from a more theoretical perspective and attempted to solve majority of the error bounds or optimizing problems theoretically, then compare them to the numerical solution. }
 \clearpage
 \appendix
-\section{Supplementary Derivations, Tables, and Figures}
-For the clamped splines in Part 5, let $h_i=x_{i+1}-x_i$, $\delta_i=(y_{i+1}-y_i)/h_i$, and write $S_i=y_i+b_i s+c_i s^2+d_i s^3$ with $s=x-x_i$. The interior rows are
-\[
-h_{i-1}c_{i-1}+2(h_{i-1}+h_i)c_i+h_i c_{i+1}=3(\delta_i-\delta_{i-1}).
-\]
-The endpoint rows are $2h_0c_0+h_0c_1=3(\delta_0-S'_0)$ and $h_{n-1}c_{n-1}+2h_{n-1}c_n=3(S'_n-\delta_{n-1})$, where the primed quantities are prescribed endpoint slopes. Forward elimination and back substitution give $c_i$, then $b_i=\delta_i-h_i(2c_i+c_{i+1})/3$ and $d_i=(c_{i+1}-c_i)/(3h_i)$. The interval containing each query point determines which cubic to evaluate.
+
 
 \bibliography{references}
 \section*{Author Contributions}
