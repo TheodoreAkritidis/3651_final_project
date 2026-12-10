@@ -149,7 +149,7 @@ $|U_N-2/3|$&$2.78\,10^{-4}$&$1.65\,10^{-5}$&$9.38\,10^{-6}$&$1.02\,10^{-6}$&$5.8
 With the project's $N=46$, $U=0.6666572827$ from the root of $2\pi S_{46}(U)=0$. Doubling to 92 intervals reduces the speed error by a factor of 16.2, consistent with fourth-order polar quadrature. The speed errors in Table 2 compare each discrete root with the continuum solution.
 
 \section{Part 4: Analytical Solution and Validation}
-Set $\alpha=\beta=1$. The derivation follows the handwritten work and uses Mathematica to verify the force integral. The analytic results serve as reference values for the numerical implementation.
+Set $\alpha=\beta=1$. The derivation uses analytical methods to verify the force integral. These results serve as reference values for the numerical implementation.
 
 \subsection{Derive the boundary system from $\vec v_1,\vec v_2,\vec v_3$}
 The total velocity is $\vec v=\vec v_1+\vec v_2+\vec v_3$. For each mode, evaluate its radial and tangential components at $r=1$ and match them to the prescribed boundary velocity.
@@ -177,7 +177,7 @@ v_{3\theta}(1,\theta)=\tfrac1{16}(C_3+3D_3)\sin\theta[3+5\cos(2\theta)].
 \]
 Matching its prescribed components gives $C_3+D_3=0$ and $C_3+3D_3=2$.
 
-In unknown order $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$, the equations are
+Let $\mathbf{x}=(C_1,D_1,C_2,D_2,C_3,D_3)^T$, the equations are
 \[
 A\mathbf{x}=\mathbf{b},\quad
 A=\begin{bmatrix}1&1&0&0&0&0\\-1&1&0&0&0&0\\0&0&1&1&0&0\\0&0&0&1&0&0\\0&0&0&0&1&1\\0&0&0&0&1&3\end{bmatrix},\quad
@@ -205,13 +205,14 @@ Treat $U$ as constant and differentiate before substituting any value for $r$:
 \[
 \sigma_{\theta r}(r,\theta)=\frac{\partial v_\theta}{\partial r}(r,\theta)-\frac{v_\theta(r,\theta)}r+\frac1r\frac{\partial v_r}{\partial\theta}(r,\theta).
 \]
-Evaluating at $r=1$ too early would erase the radial variation that creates surface stress. For example, the second radial mode vanishes at the surface since $C_2+D_2=0$, yet its radial derivative contains $-2C_2-4D_2$, which is nonzero for $\alpha=1$.
+
 \subsection{Vertical force density and force-free integral}
 Form
 \[
 \Sigma_z(r,\theta)=\sigma_{rr}(r,\theta)\cos\theta-\sigma_{\theta r}(r,\theta)\sin\theta.
 \]
-Then set $r=1$ in the force integral:
+Note that the integrand in the force integral has no $\phi$ dependence,
+so we can get rid of the outer integral and multiply the inner integral by $2\pi$. Then set $r=1$ in the force integral:
 \[
 F_z=2\pi\int_0^\pi \Sigma_z(1,\theta)\sin\theta\,d\theta=2\pi(2-3U).
 \]
