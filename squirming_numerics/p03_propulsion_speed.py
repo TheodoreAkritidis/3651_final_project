@@ -12,7 +12,7 @@ TOL : Final[float] = 1e-5
 A : Final[float] = 0 
 B : Final[float] = math.pi
 # Simpsons rule n
-N : Final[int] = 32 
+N : Final[int] = 62
 H_OPT : Final[float] = 2.7e-4
 
 def root_finding_equation(u : float)->float:
@@ -33,3 +33,9 @@ if __name__ == "__main__":
     
     propulsion_speed = root.secant(p0, p1, TOL, MAX_ITERATIONS, root_finding_equation)
     print(propulsion_speed)
+    # checking to make sure error is within 10^-5 since theres both
+    # simpsons and rootfinding error. The root finding method will find 
+    # it within 10^-5 but that result depends on the error from simpsons. 
+    # Comparing to the exact value since its known from solving analytically
+    if abs(propulsion_speed- 2/3) < 1e-5:
+        print("within tolerance")
