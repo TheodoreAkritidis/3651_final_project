@@ -32,7 +32,7 @@ if __name__ == "__main__":
     p1 : float = 1.0 # second initial guess
     
     propulsion_speed = root.secant(p0, p1, TOL, MAX_ITERATIONS, root_finding_equation)
-    print(propulsion_speed)
+    print(f"Propulsion speed = {propulsion_speed}")
     # Checking to make sure error is within 10^-5 since theres both
     # simpsons and rootfinding error. The root finding method will find 
     # it within 10^-5 but that result depends on the error from simpsons. 
