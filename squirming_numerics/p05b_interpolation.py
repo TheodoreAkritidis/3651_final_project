@@ -1,3 +1,5 @@
+import numpy as np
+
 def clamped_spline(x, a, FPO, FPN):
    n = len(x) - 1
 
@@ -53,3 +55,21 @@ def clamped_spline(x, a, FPO, FPN):
 
 
    return a, b, c, d
+
+
+def evaluate_spline(r_values, r_sample, a, b, c, d):
+    spline_values =[]
+
+    for r in r_values:
+
+        i = np.searchsorted(r_sample, r, side = "right") - 1
+
+        i = min(i, len(r_sample) - 2)
+
+        difference = r - r_sample[i]
+
+        value = (a[i] + b[i]*difference + c[i]*difference**2 + d[i]*difference**3)
+
+        spline_values.append(value)
+
+    return np.array(spline_values)
