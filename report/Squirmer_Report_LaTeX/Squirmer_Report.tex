@@ -27,7 +27,7 @@
 \newcommand{\figcell}[3]{\begin{minipage}[t]{.321\linewidth}\centering{\small\sffamily\bfseries #1}\par\includegraphics[width=\linewidth]{figures/#2}\par{\scriptsize\sffamily #3}\end{minipage}}
 \begin{document}
 \begin{abstract}
-A spherical swimmer can exert substantial local stresses while the total force in its swimming direction vanishes. We determined its dimensionless speed by solving a six-coefficient boundary system, differentiating the velocity at the surface, and finding the zero of a numerically integrated force. For unit second- and third-mode amplitudes, composite Simpson quadrature with 46 polar intervals and a secant solve gave $U=0.6666572827$, within $9.38\times10^{-6}$ of the exact $2/3$. Varying the two higher modes left the exact propulsion speed fixed but moved the outer $0.01$-speed threshold from 2.18 to 7.12 body radii. A six-knot cubic spline reproduced some profiles poorly near the surface, even when it agreed at every sampled radius.
+A spherical swimmer can exert substantial local stresses while the total force in its swimming direction vanishes. We determined its dimensionless speed by solving a six-coefficient boundary system, differentiating the velocity at the surface, and finding the zero of a numerically integrated force. For unit second- and third-mode amplitudes, composite Simpson quadrature with 46 polar intervals and a secant solve gave $U=0.6666572827$, within $9.38\times10^{-6}$ of the exact $2/3$. Varying the two higher modes left the exact propulsion speed fixed but moved the outer $0.01$-speed threshold from 2.18 to 7.12 body radii. A ten-knot cubic spline reproduced some profiles poorly near the surface, even when it agreed at every sampled radius.
 \end{abstract}
 \section{Introduction}
 At the scale where viscous stresses dominate inertia, the instantaneous surface motion of a microorganism determines the surrounding flow. For a sphere of unit radius, the spherical polar angle $\theta$ is measured from the swimming axis $z$. The dimensionless tangential slip in this project is
@@ -238,30 +238,30 @@ For each of the nine $(\alpha,\beta)$ pairs, we repeated the speed solve and eva
 Thus front and back have the same magnitude at every radius. Reversing $\alpha$ reverses $v_r$ and leaves $q$ unchanged. When $|\alpha|=1$, the leading term in $q$ is $1/(2r^2)$; at $\alpha=0$, the selected cases decay as $r^{-3}$. A threshold of $q=0.01$ therefore probes different flow ranges at the same exact swimming speed.
 
 The threshold applies the secant method to $q(r)-0.01$, with step tolerance $10^{-6}$. For $|\alpha|=1$ the initial radii were 7 and 8. For $\alpha=0$, the pairs were $(2,2.5)$, $(3,4)$ and $(4,5)$ in increasing $\beta$ order. These values were chosen based on where $q(r) = 0.01$ on the original plots. We report the outer crossing $r_*$, beyond which the speed stays below threshold; distances are measured from the center in body radii.
-\tabtitle{Table 3. Threshold radii and upper bounds on the absolute spline error.}
+\tabtitle{Table 3. Threshold radii and maximum absolute spline errors at the interval midpoints.}
 \begin{center}\small
 \begin{tabular}{rr r rr r r}\toprule
-$\alpha$&$\beta$&Numerical $U$&Front $r_*$&Back $r_*$&Exact-field $r_*$&Error bound\\\midrule
-$-1$&$-5$&0.66669415&7.00831&7.00831&7.00823&0.9702\\
-$-1$&0&0.66666343&7.01528&7.01528&7.01526&0.1232\\
-$-1$&5&0.66663270&7.12024&7.12024&7.11991&0.9625\\
-0&$-5$&0.66669415&2.17834&2.17834&2.17855&0.03252\\
-0&0&0.66666343&3.21838&3.21838&3.21830&0.009016\\
-0&5&0.66663270&4.41881&4.41881&4.41788&0.2474\\
-1&$-5$&0.66669415&7.00831&7.00831&7.00823&0.9702\\
-1&0&0.66666343&7.01528&7.01528&7.01526&0.1232\\
-1&5&0.66663270&7.12024&7.12024&7.11991&0.9625\\\bottomrule
+$\alpha$&$\beta$&Numerical $U$&Front $r_*$&Back $r_*$&Exact-field $r_*$&Max. abs. error\\\midrule
+$-1$&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231582\\
+$-1$&0&0.66666343&7.01528&7.01528&7.01526&0.034603\\
+$-1$&5&0.66663270&7.12024&7.12024&7.11991&0.224043\\
+0&$-5$&0.66669415&2.17834&2.17834&2.17855&0.001680\\
+0&0&0.66666343&3.21838&3.21838&3.21830&0.000693\\
+0&5&0.66663270&4.41881&4.41881&4.41788&0.058197\\
+1&$-5$&0.66669415&7.00831&7.00831&7.00823&0.231584\\
+1&0&0.66666343&7.01528&7.01528&7.01526&0.034603\\
+1&5&0.66663270&7.12024&7.12024&7.11991&0.224032\\\bottomrule
 \end{tabular}\end{center}
 
 \subhead{Interpolation between sampled radii}
-Six equally spaced radii from $1$ to the numerical $r_*$ define five intervals. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. The five-point endpoint slopes clamp both ends. Table 3 bounds the absolute difference from the analytical field over the full spline range. The appendix gives the tridiagonal equations.
+We started at $r=1$ because that is the surface of the squirmer. We stopped at $r_*$ because the speed stays below $0.01$ past that point. We used ten equally spaced nodes from $r=1$ to $r_*$, which gave us nine cubic pieces. Each cubic interpolates its endpoint values; continuity of its first two derivatives couples adjacent pieces. The five-point endpoint slopes clamp both ends. We compared the spline with the directly evaluated speed at each interval midpoint using the notebook's numerical speed and threshold radius. The last column of Table 3 gives the largest absolute difference for each case.
 \clearpage
 \subhead{Front and back velocity magnitudes for all nine slip combinations}
-\noindent Figures 2--10 use radius $r$ horizontally and dimensionless speed $q$ vertically. The solid blue curve is the analytical front profile; light blue dots trace the coincident back profile. Orange dashes show the clamped spline between the six black knots. A diamond marks the computed outer threshold on the dotted $q=0.01$ line. Vertical scales vary to resolve each profile.
+\noindent Figures 2--10 use radius $r$ horizontally and dimensionless speed $q$ vertically. The solid blue curve is the analytical front profile; light blue dots trace the coincident back profile. Orange dashes show the clamped spline through the ten sampled radii. A diamond marks the computed outer threshold on the dotted $q=0.01$ line. Vertical scales vary to resolve each profile.
 \begin{center}
 \includegraphics[width=\linewidth]{part-5a-flow-decay.png}
 \end{center}
-The orange spline dips below zero in some panels because the speed drops sharply near $r=1$ and the first interval is wide. Matching the knot values and endpoint slopes still allows the cubic to undershoot between knots. This is a local effect within a piecewise cubic spline. Runge's phenomenon refers to endpoint oscillations that can grow as the degree of a single interpolating polynomial increases on an equally spaced grid.
+The orange spline dips below zero in some panels because the speed drops sharply near $r=1$ and the first interval is wide. Matching the knot values and endpoint slopes still allows the cubic to undershoot between knots. This is a local effect within a piecewise cubic spline.
 \clearpage
 \subsection{Part 5(b): Surface Stress Profiles}
 For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the reference speed to isolate stress and interpolation errors. Each profile uses ten equally spaced numerical stress values on $0\le\theta\le\pi$. We use the same five-point step for the velocity derivatives and for the angular endpoint slopes of the stress splines. Figure 11 compares the resulting clamped cubics with independently differentiated velocity formulas at 200 angles.
@@ -269,7 +269,7 @@ For $(-1,5)$, $(0,0)$, and $(1,5)$ we used the reference speed to isolate stress
 \includegraphics[width=\linewidth]{part-5c-surface-stress-grid.png}\\
 \small Normal (top) and shear (bottom) traction at $r=1$. Solid blue is analytical, dashed orange is the spline, and black dots are numerical stress samples. Each panel has its own vertical scale.
 \end{center}
-For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\sigma_{\theta r}=-2\sin\theta$. Over $0\le\theta\le\pi$, the upper bounds on the absolute normal and shear stress errors were $0.007399$ and $0.003731$, respectively. For $(-1,5)$ the bounds were $0.06723$ and $0.1306$. For $(1,5)$ they were $0.06396$ and $0.1391$. The additional angular harmonics introduce extrema between knots. Reversing $\alpha$ shifts the stress lobes even though the speed magnitudes in Figures 2--4 and 8--10 agree. The integrated force consequently gives little information about the stress experienced by an individual patch of surface.
+For $(0,0)$ the reference profiles simplify to $\sigma_{rr}=-4\cos\theta$ and $\sigma_{\theta r}=-2\sin\theta$. We measured the absolute difference between the spline and the analytical stress at the interval midpoints. For $(0,0)$, the largest absolute errors were $0.000157$ for normal stress and $0.000080$ for shear stress. They were $0.017775$ and $0.049928$ for $(-1,5)$, and $0.017775$ and $0.049928$ for $(1,5)$. The additional angular harmonics introduce extrema between knots. Reversing $\alpha$ shifts the stress lobes even though the speed magnitudes in Figures 2--4 and 8--10 agree. The integrated force consequently gives little information about the stress experienced by an individual patch of surface.
 
 \section{Conclusion}
 The three-mode squirmer swims at $U=2/3$ because only the first angular mode survives axial force integration. The numerical speed for $\alpha=\beta=1$ agrees within $9.38\times10^{-6}$. The higher modes control measurable features of the exterior flow: adding the second mode extended the outer threshold to roughly seven radii, while changing the third mode altered the near-body shape of the velocity and stress curves. In a model of a ciliated swimmer or an artificial microswimmer, two strokes that produce the same speed could therefore differ in how far they disturb the fluid and where they load the surface. Quantitative predictions for a particular organism would require its size, slip scale, and surrounding geometry.
