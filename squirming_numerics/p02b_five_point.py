@@ -17,8 +17,11 @@ def forward_5_point_difference(f, r, theta, h, var = 'r'):
     raise ValueError("var (differentiating variable) must be 'r' or 'theta'.")
 
 
+# upper bound on the total error from the triangle inequality
+# the truncation part bounds each Lagrange remainder by M5, which gives (225 + 4800 + 12150 + 9375) / 7200 = 59/16
+# the round off part assumes every stored f value is off by eps * f_max in the worst direction
 def error_bound_5_point(h, M5, f_max, eps=np.finfo(float).eps):
-    truncation = h**4 * M5 / 4
+    truncation = 59 * h**4 * M5 / 16
     roundoff = 550 * eps * f_max / (60 * h)
     return truncation + roundoff
 

@@ -51,7 +51,8 @@ def gaussian_elimination(A, rhs):
     return solution
 
 # successive over relaxation, which is Gauss-Seidel with each update weighted by omega
-# plain Gauss-Seidel (omega = 1) cycles forever on the C1, D1 rows, so omega below about 0.83 is needed there
+# plain Gauss-Seidel (omega = 1) never settles on the C1, D1 rows because its iteration matrix has an eigenvalue of -1
+# SOR converges there for any omega between 0 and 1, and omega near 0.83 converges fastest
 def sor(A, rhs, omega=0.8, tolerance=1e-5, max_iterations=100000):
     n = len(rhs)
 

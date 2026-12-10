@@ -15,8 +15,9 @@ B : Final[float] = math.pi
 N : Final[int] = 62
 H_OPT : Final[float] = 2.7e-4
 
-def root_finding_equation(u : float)->float:
-    mat_A, rhs = ls.build_system(u, 1, 1)
+# alpha and beta default to 1 for problem 3, and problem 5 passes in its own values
+def root_finding_equation(u : float, alpha : float = 1, beta : float = 1)->float:
+    mat_A, rhs = ls.build_system(u, alpha, beta)
     coefficients : List[int] = ls.gaussian_elimination(mat_A, rhs) #values from question 1; will depend on U; shouldn't the return type be a float not an int???
 
     def integrand(theta : float)-> float:
